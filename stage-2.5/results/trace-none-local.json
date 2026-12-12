@@ -1,0 +1,1447 @@
+[
+  {
+    "t": 0,
+    "event": "submitted",
+    "job": "A",
+    "state_id": "S1",
+    "status": "queued",
+    "details": {
+      "key": "S1"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "submitted",
+    "job": "B",
+    "state_id": "S1",
+    "status": "queued",
+    "details": {
+      "key": "S1"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "submitted",
+    "job": "C",
+    "state_id": "S2",
+    "status": "queued",
+    "details": {
+      "key": "S2"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "lock_acquired",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "key": "S1",
+      "waited": 0
+    },
+    "locks": {
+      "S1": "A"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "lock_acquired",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "key": "S2",
+      "waited": 0
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "lock_wait",
+    "job": "B",
+    "state_id": "S1",
+    "status": "queued",
+    "details": {
+      "key": "S1"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "operation_start",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "lookup",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 0,
+    "event": "operation_start",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "lookup",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 1,
+    "event": "operation_end",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "lookup"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 1,
+    "event": "cache_miss",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {},
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 1,
+    "event": "operation_start",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "transform",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 1,
+    "event": "operation_end",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "lookup"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 1,
+    "event": "cache_miss",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {},
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 1,
+    "event": "operation_start",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "transform",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 5,
+    "event": "operation_end",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "transform"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 5,
+    "event": "operation_start",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "snapshot",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 5,
+    "event": "operation_end",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "transform"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 5,
+    "event": "operation_start",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "snapshot",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 8,
+    "event": "operation_end",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "snapshot"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 8,
+    "event": "snapshot_saved",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "resource": "A:1"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 8,
+    "event": "operation_start",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "prove",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 8,
+    "event": "operation_end",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "snapshot"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 8,
+    "event": "snapshot_saved",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "resource": "C:1"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": false
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 8,
+    "event": "operation_start",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "prove",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": false
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 9,
+    "event": "operation_end",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "prove"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": false
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 9,
+    "event": "proof_saved",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "resource": "A:1"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": true
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 9,
+    "event": "operation_start",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "publish",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": true
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 9,
+    "event": "operation_end",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "prove"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": true
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": false
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 9,
+    "event": "proof_saved",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "resource": "C:1"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": true
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 9,
+    "event": "operation_start",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "publish",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": true
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "operation_end",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "publish"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S1": {
+        "id": "A:1",
+        "owner": "A",
+        "proof": true
+      },
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {},
+    "state_contents": {},
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "state_published",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "resource": "A:1",
+      "previous_owner": "A",
+      "owner": "catalog"
+    },
+    "locks": {
+      "S1": "A",
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {
+      "S1": "A:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "lock_released",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "key": "S1"
+    },
+    "locks": {
+      "S2": "C"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {
+      "S1": "A:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "lock_acquired",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "key": "S1",
+      "waited": 10
+    },
+    "locks": {
+      "S2": "C",
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {
+      "S1": "A:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "operation_start",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "clone",
+      "repeated": false
+    },
+    "locks": {
+      "S2": "C",
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {
+      "S1": "A:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "operation_end",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "publish"
+    },
+    "locks": {
+      "S2": "C",
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {
+      "S2": {
+        "id": "C:1",
+        "owner": "C",
+        "proof": true
+      }
+    },
+    "states": {
+      "S1": "A:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "state_published",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "resource": "C:1",
+      "previous_owner": "C",
+      "owner": "catalog"
+    },
+    "locks": {
+      "S2": "C",
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "lock_released",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "key": "S2"
+    },
+    "locks": {
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "operation_start",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "clone",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 10,
+    "event": "operation_start",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "lookup",
+      "repeated": false
+    },
+    "locks": {
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 11,
+    "event": "operation_end",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "lookup"
+    },
+    "locks": {
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 11,
+    "event": "cache_hit",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {},
+    "locks": {
+      "S1": "B"
+    },
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 11,
+    "event": "lock_released",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "key": "S1"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 11,
+    "event": "operation_start",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "clone",
+      "repeated": false
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 12,
+    "event": "operation_end",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "clone"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {}
+  },
+  {
+    "t": 12,
+    "event": "instance_created",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "instance": "instance-A",
+      "owner": "A"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A"
+    }
+  },
+  {
+    "t": 12,
+    "event": "instance_probe",
+    "job": "A",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "instance_content": [
+        1,
+        42
+      ],
+      "state_content": [
+        1
+      ]
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A"
+    }
+  },
+  {
+    "t": 12,
+    "event": "job_finished",
+    "job": "A",
+    "state_id": "S1",
+    "status": "succeeded",
+    "details": {},
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A"
+    }
+  },
+  {
+    "t": 12,
+    "event": "operation_end",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "operation": "clone"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A"
+    }
+  },
+  {
+    "t": 12,
+    "event": "instance_created",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "instance": "instance-C",
+      "owner": "C"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C"
+    }
+  },
+  {
+    "t": 12,
+    "event": "instance_probe",
+    "job": "C",
+    "state_id": "S2",
+    "status": "running",
+    "details": {
+      "instance_content": [
+        2,
+        42
+      ],
+      "state_content": [
+        2
+      ]
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C"
+    }
+  },
+  {
+    "t": 12,
+    "event": "job_finished",
+    "job": "C",
+    "state_id": "S2",
+    "status": "succeeded",
+    "details": {},
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C"
+    }
+  },
+  {
+    "t": 13,
+    "event": "operation_end",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "operation": "clone"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C"
+    }
+  },
+  {
+    "t": 13,
+    "event": "instance_created",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "instance": "instance-B",
+      "owner": "B"
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C",
+      "B": "instance-B"
+    }
+  },
+  {
+    "t": 13,
+    "event": "instance_probe",
+    "job": "B",
+    "state_id": "S1",
+    "status": "running",
+    "details": {
+      "instance_content": [
+        1,
+        42
+      ],
+      "state_content": [
+        1
+      ]
+    },
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C",
+      "B": "instance-B"
+    }
+  },
+  {
+    "t": 13,
+    "event": "job_finished",
+    "job": "B",
+    "state_id": "S1",
+    "status": "succeeded",
+    "details": {},
+    "locks": {},
+    "stale_locks": [],
+    "drafts": {},
+    "states": {
+      "S1": "A:1",
+      "S2": "C:1"
+    },
+    "state_contents": {
+      "S1": [
+        1
+      ],
+      "S2": [
+        2
+      ]
+    },
+    "instances": {
+      "A": "instance-A",
+      "C": "instance-C",
+      "B": "instance-B"
+    }
+  }
+]

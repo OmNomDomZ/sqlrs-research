@@ -1,0 +1,31 @@
+2026-12-05T02:30:59+07:00
+45e281ee987b5e591583b66cb64ec52b3d81dfc0
+## main...origin/main
+ProductName:		macOS
+ProductVersion:		15.7.9
+BuildVersion:		24G830
+Darwin 24.6.0 arm64
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   460Gi   254Gi   160Gi    62%    3.6M  1.7G    0%   /System/Volumes/Data
+hw.memsize: 17179869184
+The system has 17179869184 (1048576 pages with a page size of 16384).
+System-wide memory free percentage: 44%
+desktop-linux
+28.1.1 28.1.1
+Docker VM Docker Desktop aarch64 cpus=10 mem=8218034176
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          98        9         10.57GB   9.836GB (93%)
+Containers      20        12        442.4kB   98.3kB (22%)
+Local Volumes   108       0         5.985GB   5.985GB (100%)
+Build Cache     215       0         7.807GB   7.807GB
+6e0e4cc2d8cae902084f8a2b18728b073a6fd9d1f87c9d8bff8f298c18185b93  /historical/home/.m2/repository/org/postgresql/postgresql/42.7.13/postgresql-42.7.13.jar
+Проверка fixtures: каждый тест создаёт t.TempDir(), собственные SQLite, store copy и защищённое хранилище доступа. Cleanup затрагивает контейнеры, идентификаторы которых выделены этой fixture. Внутренний дедлайн 15 минут, Go timeout 20 минут. Запуск последовательный, без дополнительных команд остановки.
+Проверка непосредственно перед тестами: 2026-12-05T02:31:58.639126+07:00
+PostgreSQL: sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 ["postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"] linux/arm64
+Liquibase: sha256:060f96efff4811ccf03957ff3160f21ea04139b89940640f8ad54a065cdc6906 ["liquibase/liquibase@sha256:060f96efff4811ccf03957ff3160f21ea04139b89940640f8ad54a065cdc6906"] linux/arm64
+JDBC sha256 (манифест и файл): 6e0e4cc2d8cae902084f8a2b18728b073a6fd9d1f87c9d8bff8f298c18185b93
+Go: go version go1.27.3 darwin/arm64
+
+Фактические ссылки образов в событиях Docker create:
+liquibase/liquibase@sha256:88f155232187f5359129c1e106c42febc0e0d28728f540481da33b80f825057a
+postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9

@@ -1,0 +1,9 @@
+command=/historical/stage-2.4/bin-retry/sqlrs init local --workspace /historical/stage-2.4/E1-isolation/workspace --snapshot copy --store dir /historical/stage-2.4/E1-isolation/store --engine /historical/stage-2.4/bin-retry/sqlrs-engine
+{
+  "client_start": "2026-12-04T18:50:23.685025+00:00",
+  "client_end": "2026-12-04T18:50:24.008307+00:00",
+  "elapsed_s": 0.323263,
+  "exit_code": 0,
+  "stdout": "Initialized workspace at /historical/stage-2.4/E1-isolation/workspace\n",
+  "stderr": ""
+}

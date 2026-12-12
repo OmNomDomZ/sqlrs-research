@@ -1,0 +1,30 @@
+Историческая запись команд исходной серии. Пути /historical/… обозначают исходное окружение. Для нового запуска используйте REPRODUCIBILITY.md в корне комплекта.
+
+Экспериментальный процесс, использующий только перечисленные ниже пути.
+SQLRS_STATE_STORE=/historical/stage-2.4/E2-concurrency/run-03/store
+SQLRS_STATE_DB=/historical/stage-2.4/E2-concurrency/run-03/store/state.db
+TMPDIR=/historical/stage-2.4/tmp
+SQLite: Python sqlite3 URI mode=ro. SQL и результаты в sqlite-observations.txt.
+2026-12-04T18:51:43.697486+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+/historical/stage-2.4/bin-retry/sqlrs init local --workspace /historical/stage-2.4/E2-concurrency/run-03/workspace --snapshot copy --store dir /historical/stage-2.4/E2-concurrency/run-03/store --engine /historical/stage-2.4/bin-retry/sqlrs-engine
+Конфигурация engine /historical/stage-2.4/E2-concurrency/run-03/store/config.json: {"snapshot": {"backend": "copy"}, "container": {"runtime": "docker"}, "log": {"level": "debug"}}
+Конфигурация CLI /historical/stage-2.4/E2-concurrency/run-03/workspace/.sqlrs/config.yaml: профиль stage24, явный loopback, autostart=false, sourceSync=off.
+2026-12-04T18:51:43.703927+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+SQLRS_STATE_STORE=/historical/stage-2.4/E2-concurrency/run-03/store SQLRS_STATE_DB=/historical/stage-2.4/E2-concurrency/run-03/store/state.db /historical/stage-2.4/bin-retry/sqlrs-engine --listen 127.0.0.1:0 --run-dir /historical/stage-2.4/E2-concurrency/run-03/engine/run --write-engine-json /historical/stage-2.4/E2-concurrency/run-03/engine/engine.json --idle-timeout 20m
+2026-12-04T18:51:44.013080+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+/usr/sbin/lsof -a -p 73412 -Fn
+GET http://127.0.0.1:56324/v1/config?path=snapshot.backend&effective=true с токеном в памяти
+GET http://127.0.0.1:56324/v1/config?path=container.runtime&effective=true с токеном в памяти
+GET http://127.0.0.1:56324/v1/config?path=log.level&effective=true с токеном в памяти
+2026-12-04T18:51:44.042320+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E2-concurrency/run-03/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56324 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:51:44.042402+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E2-concurrency/run-03/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56324 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:51:55.796462+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E2-concurrency/run-03/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56324 --timeout 4m --verbose run:psql --instance 907037a47b7d4ec16052022f536b4cd1 -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:51:55.917913+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E2-concurrency/run-03/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56324 --timeout 4m --verbose run:psql --instance 625e6ff4d7fb1655687a88e4d15946df -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:51:56.062727+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+docker ps --all --no-trunc --format '{{.ID}}'
+2026-12-04T18:51:56.109476+00:00 cwd=/historical/stage-2.4/E2-concurrency/run-03/workspace
+docker inspect --type container --format '{{.Id}}	{{.Image}}	{{.State.Status}}	{{json .Mounts}}' 547784b2094bc895f5a258e60b21775bc06f5c939f2d04bfbc34b25e38b52c93 54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704 b454a38ea95eb28d952f8c2264778148010a96b8166cf7553536b0905dcf7f75 485fd4a888c4c48381e26d96a95996ad08dd24f7fbe9e6b1a7fd028671948bb9 fb0cbf888b386bbc0f73eb6a721ae4a9bf6a402d3487f4b830ca95521edc9c9b 52aecde7076cbf132bae12c14692d0badd4b3a6165ba6a97c5ff0e732e778dba da0e9ee88ed2593fb1e726c7821d18d609369deaeda577fc45f3155ae1056e32 1d962e072fb983d7ae632c951b9ee1964cf5e6f668eb60bad1f80cae7e54c35c 1d1d981b872ab79e924ab46f98b6582452fb8848b5bff7bd2da49874a8605d0a HOST-CONTAINER-001 HOST-CONTAINER-002 HOST-CONTAINER-003 HOST-CONTAINER-004 HOST-CONTAINER-005 HOST-CONTAINER-006 HOST-CONTAINER-007 HOST-CONTAINER-008

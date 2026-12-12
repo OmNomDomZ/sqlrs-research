@@ -1,0 +1,28 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^TestFaultModelE4MissingMarker$'
+started=2026-12-05T02:19:08.828023+07:00
+=== RUN   TestFaultModelE4MissingMarker
+=== RUN   TestFaultModelE4MissingMarker/marker_write_error
+2026/12/05 02:19:09 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=postgres:test task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb cached=false
+2026/12/05 02:19:09 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE4MissingMarkermarker_write_error1723765328/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+2026/12/05 02:19:09 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE4MissingMarkermarker_write_error1723765328/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+    fault_model_research_test.go:176: CreateState boundary: snapshot present, lock present, marker absent, snapshot calls=1
+    fault_model_research_test.go:177: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:184: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:193: returned code=internal_error message=cannot write state marker details=open /historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE4MissingMarkermarker_write_error1723765328/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb/.build.ok: is a directory
+    fault_model_research_test.go:203: snapshot preserved; marker path is an invalid directory
+    fault_model_research_test.go:212: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:215: cache hit=true Snapshot calls=1 CreateState calls=1 lock absent
+=== RUN   TestFaultModelE4MissingMarker/persisted_state_without_marker
+2026/12/05 02:19:09 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=7c94219402ee07ea0cf0900cef9bafcd8239b8caa8dc878a84c727ba4f33545e task_hash=34dd541967ce17e05a8e7c420e4a1688868838bf52e184df28babf1de7375ed4 output_state=8d8107d49464b1c661960d59cd5c87667c924c8920b97ec2f1966f375f3abeca cached=true
+2026/12/05 02:19:09 prepare job=job-1 task=execute-0 cached output_state=8d8107d49464b1c661960d59cd5c87667c924c8920b97ec2f1966f375f3abeca
+    fault_model_research_test.go:325: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:328: after reopening: hit=true, Snapshot=0, CreateState=0, seal accepted, snapshot unchanged, marker absent
+--- PASS: TestFaultModelE4MissingMarker (0.07s)
+    --- PASS: TestFaultModelE4MissingMarker/marker_write_error (0.02s)
+    --- PASS: TestFaultModelE4MissingMarker/persisted_state_without_marker (0.05s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	0.412s
+finished=2026-12-05T02:19:09.656313+07:00
+exit_code=0
+elapsed_s=0.828244

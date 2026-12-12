@@ -1,0 +1,25 @@
+SQLRS_E6C_ROOT=/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01 SQLRS_E6C_PHASE=prepare /historical/stage-2.4/recovery-interruption-e6c/fixtures/prepare.test -test.v -test.count=1 -test.timeout=30s '-test.run=^TestFaultModelE6CRecoveryInterruption$'
+started=2026-12-13T00:48:30.750820+07:00
+=== RUN   TestFaultModelE6CRecoveryInterruption
+    recovery_interruption_e6c_test.go:159: phase=prepare pid=45324 journal_mode=delete synchronous=2
+2026/12/13 00:48:31 prepare job=job-1 created kind=psql image=postgres:17 plan_only=false
+2026/12/13 00:48:31 prepare job=job-1 running
+2026/12/13 00:48:31 prepare job=job-1 planned tasks count=4 state_id=2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d
+2026/12/13 00:48:31 prepare job=job-1 stored tasks count=4
+2026/12/13 00:48:31 prepare job=job-1 task=plan status=running
+2026/12/13 00:48:31 prepare job=job-1 task=plan status=succeeded
+2026/12/13 00:48:31 prepare job=job-1 task=resolve-image status=running
+2026/12/13 00:48:31 prepare job=job-1 task=resolve-image status=succeeded
+2026/12/13 00:48:31 prepare job=job-1 task=execute-0 status=running
+2026/12/13 00:48:31 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=postgres:17@sha256:resolved task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d cached=false
+2026/12/13 00:48:31 prepare job=job-1 runtime start input_kind=image input_id=postgres:17@sha256:resolved image=postgres:17@sha256:resolved
+2026/12/13 00:48:31 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store
+2026/12/13 00:48:31 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store/jobs/job-1/runtime
+2026/12/13 00:48:31 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store/jobs/job-1/runtime
+2026/12/13 00:48:31 prepare job=job-1 runtime started container=runtime-prepare host=127.0.0.1 port=5432 snapshot=copy
+2026/12/13 00:48:31 prepare job=job-1 snapshot start dir=/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store/engines/postgres_17/sha256_resolved/states/2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d
+2026/12/13 00:48:31 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store/engines/postgres_17/sha256_resolved/states/2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d
+E6C_TRACE {"event":"published_before_initial_exit","phase":"prepare","pid":45324,"job_id":"job-1","job_status":"running","task_id":"execute-0","saved_stage":"running","task_finished_at":{"String":"","Valid":false},"execute_success_events":0,"instance_task_id":"prepare-instance","instance_task_status":"queued","state_id":"2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d","attempt_id":null,"result_state_id":"","result_instance_id":"","states_for_target":1,"states_total":1,"instances_for_target":0,"instances_total":0,"instance_id":"","instance_runtime_id":"","instance_runtime_dir":"","use_count":0,"operations":{"create_instance_calls":0,"create_instance_ok":0,"create_state_calls":1,"create_state_ok":1,"execute_success_writes":0,"psql_calls":1,"runtime_starts":1,"snapshot_calls":1,"snapshot_ok":1},"repeated_operations":{"create_instance_calls":0,"create_state_calls":0,"execute_success_writes":0,"psql_calls":0,"snapshot_calls":0},"snapshot_file_sha256":{".build.ok":"2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",".init.ok":"2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df","PG_VERSION":"4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3","probe":"c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"},"working_probe_sha256":"c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66","marker_valid":true}
+finished=2026-12-13T00:48:31.333958+07:00
+exit_code=71
+elapsed_s=0.583070

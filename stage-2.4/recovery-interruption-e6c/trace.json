@@ -1,0 +1,1205 @@
+[
+  {
+    "run": "run-01",
+    "phases": [
+      {
+        "phase": "prepare",
+        "exit_code": 71,
+        "elapsed_s": 0.58307
+      },
+      {
+        "phase": "recover-interrupt",
+        "exit_code": 72,
+        "elapsed_s": 0.015532
+      },
+      {
+        "phase": "recover-resume",
+        "exit_code": 0,
+        "elapsed_s": 0.017933
+      }
+    ],
+    "events": [
+      {
+        "event": "published_before_initial_exit",
+        "phase": "prepare",
+        "pid": 45324,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "opened_after_initial_exit",
+        "phase": "recover-interrupt",
+        "pid": 45326,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "first_recovery_before_checkpoint",
+        "phase": "recover-interrupt",
+        "pid": 45326,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "checkpoint_before_second_exit",
+        "phase": "recover-interrupt",
+        "pid": 45326,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "reopened_after_second_exit",
+        "phase": "recover-resume",
+        "pid": 45327,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "after_resumed_recovery",
+        "phase": "recover-resume",
+        "pid": 45327,
+        "job_id": "job-1",
+        "job_status": "succeeded",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "succeeded",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "result_instance_id": "d48f7d8560d3bc991345c6bde8fe4149",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 1,
+        "instances_total": 1,
+        "instance_id": "d48f7d8560d3bc991345c6bde8fe4149",
+        "instance_runtime_id": "runtime-recover-resume",
+        "instance_runtime_dir": "/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store/jobs/job-1/runtime",
+        "use_count": 1,
+        "operations": {
+          "create_instance_calls": 1,
+          "create_instance_ok": 1,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 2,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "after_terminal_recover",
+        "phase": "recover-resume",
+        "pid": 45327,
+        "job_id": "job-1",
+        "job_status": "succeeded",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "succeeded",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "result_instance_id": "d48f7d8560d3bc991345c6bde8fe4149",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 1,
+        "instances_total": 1,
+        "instance_id": "d48f7d8560d3bc991345c6bde8fe4149",
+        "instance_runtime_id": "runtime-recover-resume",
+        "instance_runtime_dir": "/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-01/state-store/jobs/job-1/runtime",
+        "use_count": 1,
+        "operations": {
+          "create_instance_calls": 1,
+          "create_instance_ok": 1,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 2,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      }
+    ],
+    "verified": true
+  },
+  {
+    "run": "run-02",
+    "phases": [
+      {
+        "phase": "prepare",
+        "exit_code": 71,
+        "elapsed_s": 0.029573
+      },
+      {
+        "phase": "recover-interrupt",
+        "exit_code": 72,
+        "elapsed_s": 0.014639
+      },
+      {
+        "phase": "recover-resume",
+        "exit_code": 0,
+        "elapsed_s": 0.018555
+      }
+    ],
+    "events": [
+      {
+        "event": "published_before_initial_exit",
+        "phase": "prepare",
+        "pid": 45328,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "opened_after_initial_exit",
+        "phase": "recover-interrupt",
+        "pid": 45329,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "first_recovery_before_checkpoint",
+        "phase": "recover-interrupt",
+        "pid": 45329,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "checkpoint_before_second_exit",
+        "phase": "recover-interrupt",
+        "pid": 45329,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "reopened_after_second_exit",
+        "phase": "recover-resume",
+        "pid": 45337,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "after_resumed_recovery",
+        "phase": "recover-resume",
+        "pid": 45337,
+        "job_id": "job-1",
+        "job_status": "succeeded",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "succeeded",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "result_instance_id": "69c1d9766c244e7cf8f06e66be872388",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 1,
+        "instances_total": 1,
+        "instance_id": "69c1d9766c244e7cf8f06e66be872388",
+        "instance_runtime_id": "runtime-recover-resume",
+        "instance_runtime_dir": "/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-02/state-store/jobs/job-1/runtime",
+        "use_count": 1,
+        "operations": {
+          "create_instance_calls": 1,
+          "create_instance_ok": 1,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 2,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "after_terminal_recover",
+        "phase": "recover-resume",
+        "pid": 45337,
+        "job_id": "job-1",
+        "job_status": "succeeded",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "succeeded",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "result_instance_id": "69c1d9766c244e7cf8f06e66be872388",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 1,
+        "instances_total": 1,
+        "instance_id": "69c1d9766c244e7cf8f06e66be872388",
+        "instance_runtime_id": "runtime-recover-resume",
+        "instance_runtime_dir": "/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-02/state-store/jobs/job-1/runtime",
+        "use_count": 1,
+        "operations": {
+          "create_instance_calls": 1,
+          "create_instance_ok": 1,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 2,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      }
+    ],
+    "verified": true
+  },
+  {
+    "run": "run-03",
+    "phases": [
+      {
+        "phase": "prepare",
+        "exit_code": 71,
+        "elapsed_s": 0.030118
+      },
+      {
+        "phase": "recover-interrupt",
+        "exit_code": 72,
+        "elapsed_s": 0.014005
+      },
+      {
+        "phase": "recover-resume",
+        "exit_code": 0,
+        "elapsed_s": 0.019066
+      }
+    ],
+    "events": [
+      {
+        "event": "published_before_initial_exit",
+        "phase": "prepare",
+        "pid": 45338,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "opened_after_initial_exit",
+        "phase": "recover-interrupt",
+        "pid": 45339,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "first_recovery_before_checkpoint",
+        "phase": "recover-interrupt",
+        "pid": 45339,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "running",
+        "task_finished_at": {
+          "String": "",
+          "Valid": false
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 0,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "checkpoint_before_second_exit",
+        "phase": "recover-interrupt",
+        "pid": 45339,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "reopened_after_second_exit",
+        "phase": "recover-resume",
+        "pid": 45340,
+        "job_id": "job-1",
+        "job_status": "running",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "queued",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "",
+        "result_instance_id": "",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 0,
+        "instances_total": 0,
+        "instance_id": "",
+        "instance_runtime_id": "",
+        "instance_runtime_dir": "",
+        "use_count": 0,
+        "operations": {
+          "create_instance_calls": 0,
+          "create_instance_ok": 0,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 1,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "after_resumed_recovery",
+        "phase": "recover-resume",
+        "pid": 45340,
+        "job_id": "job-1",
+        "job_status": "succeeded",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "succeeded",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "result_instance_id": "e1be42cee396f0c6a24e530048a40e4f",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 1,
+        "instances_total": 1,
+        "instance_id": "e1be42cee396f0c6a24e530048a40e4f",
+        "instance_runtime_id": "runtime-recover-resume",
+        "instance_runtime_dir": "/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-03/state-store/jobs/job-1/runtime",
+        "use_count": 1,
+        "operations": {
+          "create_instance_calls": 1,
+          "create_instance_ok": 1,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 2,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      },
+      {
+        "event": "after_terminal_recover",
+        "phase": "recover-resume",
+        "pid": 45340,
+        "job_id": "job-1",
+        "job_status": "succeeded",
+        "task_id": "execute-0",
+        "saved_stage": "succeeded",
+        "task_finished_at": {
+          "String": "2026-01-01T00:00:00Z",
+          "Valid": true
+        },
+        "execute_success_events": 0,
+        "instance_task_id": "prepare-instance",
+        "instance_task_status": "succeeded",
+        "state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "attempt_id": null,
+        "result_state_id": "2644d1e64b1624c96e8f6482e184cbbcc1466bd3b5df4099e6f2a7318eb1af7d",
+        "result_instance_id": "e1be42cee396f0c6a24e530048a40e4f",
+        "states_for_target": 1,
+        "states_total": 1,
+        "instances_for_target": 1,
+        "instances_total": 1,
+        "instance_id": "e1be42cee396f0c6a24e530048a40e4f",
+        "instance_runtime_id": "runtime-recover-resume",
+        "instance_runtime_dir": "/historical/stage-2.4/recovery-interruption-e6c/series/fixtures/run-03/state-store/jobs/job-1/runtime",
+        "use_count": 1,
+        "operations": {
+          "create_instance_calls": 1,
+          "create_instance_ok": 1,
+          "create_state_calls": 1,
+          "create_state_ok": 1,
+          "execute_success_writes": 1,
+          "psql_calls": 1,
+          "runtime_starts": 2,
+          "snapshot_calls": 1,
+          "snapshot_ok": 1
+        },
+        "repeated_operations": {
+          "create_instance_calls": 0,
+          "create_state_calls": 0,
+          "execute_success_writes": 0,
+          "psql_calls": 0,
+          "snapshot_calls": 0
+        },
+        "snapshot_file_sha256": {
+          ".build.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          ".init.ok": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+          "PG_VERSION": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+          "probe": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66"
+        },
+        "working_probe_sha256": "c2939d18e5352cb180be417602645da57f272d273492831a6a090a63063bce66",
+        "marker_valid": true
+      }
+    ],
+    "verified": true
+  }
+]

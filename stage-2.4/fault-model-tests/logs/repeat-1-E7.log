@@ -1,0 +1,20 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^TestFaultModelE7ActivationIntent$'
+started=2026-12-05T02:19:02.492127+07:00
+=== RUN   TestFaultModelE7ActivationIntent
+    fault_model_research_test.go:468: instance_access absent
+    fault_model_research_test.go:470: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:482: instance_access=verified
+    fault_model_research_test.go:486: injected publish error classified as managed access unavailable
+    fault_model_research_test.go:487: instance_access=verified
+    fault_model_research_test.go:489: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:508: ResumePublication: operation=fault-model-operation runtime=fault-model-runtime physical binding unchanged
+    fault_model_research_test.go:513: instance_access=verified
+    fault_model_research_test.go:515: SQLite states=1 instances=1 use_count=1
+    fault_model_research_test.go:524: one instance created, use_count incremented once, state bytes/marker/seal retained
+--- PASS: TestFaultModelE7ActivationIntent (0.08s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	0.354s
+finished=2026-12-05T02:19:03.261450+07:00
+exit_code=0
+elapsed_s=0.769290

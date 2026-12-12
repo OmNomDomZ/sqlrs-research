@@ -1,0 +1,14 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare/queue -count=1 -timeout=90s -v -run '^TestFaultModelE5LiquibasePublicationRollback$'
+started=2026-12-05T02:18:24.036779+07:00
+=== RUN   TestFaultModelE5LiquibasePublicationRollback
+    fault_model_research_test.go:94: before: {states:0 executionBindings:0 adapterBindings:0 evidence:0 decisions:0 links:0 instances:0 task:running phase:exec_completed resolution: cursorKind:image cursorID:sha256:1111111111111111111111111111111111111111111111111111111111111111 position:0}
+    fault_model_research_test.go:111: injected final UPDATE failed: invalid common transformation attempt transition
+    fault_model_research_test.go:118: rolled back: {states:0 executionBindings:0 adapterBindings:0 evidence:0 decisions:0 links:0 instances:0 task:running phase:exec_completed resolution: cursorKind:image cursorID:sha256:1111111111111111111111111111111111111111111111111111111111111111 position:0}; snapshot and marker unchanged
+    fault_model_research_test.go:135: retry and replay: {states:1 executionBindings:1 adapterBindings:1 evidence:1 decisions:1 links:3 instances:0 task:succeeded phase:closed resolution:published cursorKind:state cursorID:2222222222222222222222222222222222222222222222222222222222222222 position:1}; one cursor advance; original snapshot and marker retained
+--- PASS: TestFaultModelE5LiquibasePublicationRollback (0.10s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare/queue	0.376s
+finished=2026-12-05T02:18:24.894368+07:00
+exit_code=0
+elapsed_s=0.857552

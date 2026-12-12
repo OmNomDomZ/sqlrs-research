@@ -1,0 +1,34 @@
+Историческая запись команд исходной серии. Пути /historical/… обозначают исходное окружение. Для нового запуска используйте REPRODUCIBILITY.md в корне комплекта.
+
+# Этап 2.4. Общие команды
+
+Репозиторий: /historical/sqlrs-source
+Начальная и итоговая проверки: git status --porcelain=v1 -b --untracked-files=all; git rev-parse HEAD.
+Материалы и кэши Go под новым stage-2.4. Запись SQLite выполнялась только engine и внутренними fixtures тестов.
+
+Контроль Docker: docker image ls --quiet --no-trunc; docker ps --all --no-trunc --format '{{.ID}}'; docker volume ls --quiet.
+Загрузка образа: docker pull --platform linux/arm64 postgres:17.
+Идентификация образа: docker image inspect postgres:17 --format '{{.Id}} {{json .RepoDigests}} {{.Os}}/{{.Architecture}}'.
+
+python3 /historical/stage-2.4/run-suite.py test
+python3 /historical/stage-2.4/run-suite.py build
+python3 /historical/stage-2.4/run-suite.py test retry
+python3 /historical/stage-2.4/run-suite.py build retry
+
+Все команды go test и go build указаны в заголовках отдельных .log.
+GOCACHE, GOMODCACHE, GOTMPDIR, TMPDIR перенаправлены в новый каталог. GOFLAGS=-mod=readonly, GOTELEMETRY=off.
+Повтор использовал GOPROXY=file:///historical/home/go/pkg/mod/cache/download,https://proxy.golang.org,direct с отдельным GOMODCACHE=go-mod-retry.
+Бинарники реального стенда взяты из bin-retry. Проверка метаданных: go version -m <bin-retry/sqlrs или bin-retry/sqlrs-engine>.
+
+python3 /historical/stage-2.4/run-experiment.py E1
+python3 /historical/stage-2.4/run-experiment.py E1 resume
+python3 /historical/stage-2.4/run-experiment.py run-01
+python3 /historical/stage-2.4/run-experiment.py run-02
+python3 /historical/stage-2.4/run-experiment.py run-03
+
+Команды и параметры каждого прогона сохранены в его commands.txt.
+Python sqlite3 открывал state.db с URI mode=ro и выполнял только SELECT.
+Для локального процесса на loopback режим CLI remote использовался как транспорт без автозапуска. Токен передавался только в окружении дочернего CLI.
+python3 /historical/stage-2.4/run-experiment.py E1-retained
+
+В повторе E1 только временная конфигурация этого engine содержит orchestrator.jobs.maxIdentical=3, чтобы сохранить три строки заданий.

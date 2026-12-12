@@ -1,0 +1,30 @@
+cwd=/historical/sqlrs-source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -v -timeout=20m -run '^TestWorkingInstanceHandoffDockerOwnership$'
+started=2026-12-05T02:34:34.527918+07:00
+=== RUN   TestWorkingInstanceHandoffDockerOwnership
+2026/12/05 02:34:36 prepare job=97964661be1d4a18d7703cf7f02e7df2 created kind=lb image=postgres:17 plan_only=false
+2026/12/05 02:34:47 prepare job=97964661be1d4a18d7703cf7f02e7df2 task=resolve-image status=succeeded
+2026/12/05 02:34:47 prepare job=97964661be1d4a18d7703cf7f02e7df2 task=execute-0 status=running
+2026/12/05 02:34:50 pg_ctl stop start instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f
+2026/12/05 02:34:50 pg_ctl stop result instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f err=<nil> output="waiting for server to shut down.... done\nserver stopped"
+2026/12/05 02:34:50 prepare job=97964661be1d4a18d7703cf7f02e7df2 task=execute-1 status=running
+2026/12/05 02:34:51 pg_ctl start start instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f
+2026/12/05 02:34:53 pg_ctl start result instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f err=<nil> output="waiting for server to start....2026-12-04 19:34:51.341 UTC [92] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n2026-12-04 19:34:51.341 UTC [92] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-12-04 19:34:51.341 UTC [92] LOG:  listening on IPv6 address \"::\", port 5432\n2026-12-04 19:34:51.341 UTC [92] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\n2026-12-04 19:34:51.344 UTC [95] LOG:  database system was shut down at 2026-12-04 19:34:50 UTC\n2026-12-04 19:34:51.347 UTC [92] LOG:  database system is ready to accept connections\n done\nserver started"
+2026/12/05 02:34:56 pg_ctl stop start instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f
+2026/12/05 02:34:56 pg_ctl stop result instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f err=<nil> output="waiting for server to shut down.... done\nserver stopped"
+2026/12/05 02:34:57 prepare job=97964661be1d4a18d7703cf7f02e7df2 task=execute-2 status=running
+2026/12/05 02:34:57 pg_ctl start start instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f
+2026/12/05 02:34:59 pg_ctl start result instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f err=<nil> output="waiting for server to start....2026-12-04 19:34:57.471 UTC [144] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n2026-12-04 19:34:57.471 UTC [144] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-12-04 19:34:57.471 UTC [144] LOG:  listening on IPv6 address \"::\", port 5432\n2026-12-04 19:34:57.472 UTC [144] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\n2026-12-04 19:34:57.475 UTC [147] LOG:  database system was shut down at 2026-12-04 19:34:56 UTC\n2026-12-04 19:34:57.477 UTC [144] LOG:  database system is ready to accept connections\n done\nserver started"
+2026/12/05 02:35:02 pg_ctl stop start instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f
+2026/12/05 02:35:02 pg_ctl stop result instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f err=<nil> output="waiting for server to shut down.... done\nserver stopped"
+2026/12/05 02:35:03 prepare job=97964661be1d4a18d7703cf7f02e7df2 task=prepare-instance status=running
+2026/12/05 02:35:03 pg_ctl start start instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f
+2026/12/05 02:35:05 pg_ctl start result instance=b3dcdf699775ca213c7ee49614fac4945570df0a59c434ffb5f4d77d4725a61f err=<nil> output="waiting for server to start....2026-12-04 19:35:03.565 UTC [196] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n2026-12-04 19:35:03.565 UTC [196] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-12-04 19:35:03.565 UTC [196] LOG:  listening on IPv6 address \"::\", port 5432\n2026-12-04 19:35:03.566 UTC [196] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\n2026-12-04 19:35:03.569 UTC [199] LOG:  database system was shut down at 2026-12-04 19:35:02 UTC\n2026-12-04 19:35:03.571 UTC [196] LOG:  database system is ready to accept connections\n done\nserver started"
+2026/12/05 02:35:05 prepare job=97964661be1d4a18d7703cf7f02e7df2 deleted
+--- PASS: TestWorkingInstanceHandoffDockerOwnership (30.58s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	31.210s
+finished=2026-12-05T02:35:06.984435+07:00
+exit_code=0
+elapsed_s=32.456627
+result=PASS

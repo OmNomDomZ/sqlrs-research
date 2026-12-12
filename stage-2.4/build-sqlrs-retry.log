@@ -1,0 +1,19 @@
+cwd=/historical/sqlrs-source
+command=go build -o /historical/stage-2.4/bin-retry/sqlrs ./frontend/cli-go/cmd/sqlrs
+started=2026-12-05T01:48:46.869835+07:00
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading golang.org/x/term v0.20.0
+# github.com/sqlrs/cli/internal/authsession
+cgo-gcc-prolog:77:11: warning: 'SecKeychainAddGenericPassword' is deprecated: first deprecated in macOS 10.10 - SecKeychain is deprecated [-Wdeprecated-declarations]
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecKeychain.h:610:10: note: 'SecKeychainAddGenericPassword' has been explicitly marked deprecated here
+cgo-gcc-prolog:105:11: warning: 'SecKeychainFindGenericPassword' is deprecated: first deprecated in macOS 10.10 - SecKeychain is deprecated [-Wdeprecated-declarations]
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecKeychain.h:628:10: note: 'SecKeychainFindGenericPassword' has been explicitly marked deprecated here
+cgo-gcc-prolog:124:11: warning: 'SecKeychainItemDelete' is deprecated: first deprecated in macOS 10.10 - SecKeychain is deprecated [-Wdeprecated-declarations]
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecKeychainItem.h:257:10: note: 'SecKeychainItemDelete' has been explicitly marked deprecated here
+cgo-gcc-prolog:144:11: warning: 'SecKeychainItemFreeContent' is deprecated: first deprecated in macOS 10.10 - SecKeychain is deprecated [-Wdeprecated-declarations]
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecKeychainItem.h:220:10: note: 'SecKeychainItemFreeContent' has been explicitly marked deprecated here
+cgo-gcc-prolog:167:11: warning: 'SecKeychainItemModifyAttributesAndData' is deprecated: first deprecated in macOS 10.10 - SecKeychain is deprecated [-Wdeprecated-declarations]
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecKeychainItem.h:165:10: note: 'SecKeychainItemModifyAttributesAndData' has been explicitly marked deprecated here
+finished=2026-12-05T01:48:49.607702+07:00
+exit_code=0
+elapsed_s=2.737835

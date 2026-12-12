@@ -1,0 +1,550 @@
+До отправки: SELECT (SELECT count(*) FROM states), (SELECT count(*) FROM instances), (SELECT count(*) FROM prepare_jobs)
+{
+  "states": 0,
+  "instances": 0,
+  "jobs": 0
+}
+
+SELECT job_id,status,created_at,started_at,finished_at,resolved_image_id,
+                   json_extract(result_json,'$.instance_id') instance_id,
+                   json_extract(result_json,'$.state_id') state_id,error_json
+                   FROM prepare_jobs ORDER BY created_at,job_id
+[
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "status": "succeeded",
+    "created_at": "2026-12-04T18:51:31.592213Z",
+    "started_at": "2026-12-04T18:51:31.594536Z",
+    "finished_at": "2026-12-04T18:51:40.029827Z",
+    "resolved_image_id": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "instance_id": "ed2fe64bd594c069610028ad4c625770",
+    "state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "error_json": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "status": "succeeded",
+    "created_at": "2026-12-04T18:51:31.592267Z",
+    "started_at": "2026-12-04T18:51:31.594571Z",
+    "finished_at": "2026-12-04T18:51:43.21312Z",
+    "resolved_image_id": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "instance_id": "16cad968bd71206e879d8c9626a5eed2",
+    "state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "error_json": null
+  }
+]
+
+SELECT job_id,task_id,position,status,input_kind,output_state_id,cached,started_at,finished_at,error_json
+                    FROM prepare_tasks ORDER BY job_id,position
+[
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "task_id": "plan",
+    "position": 0,
+    "status": "succeeded",
+    "input_kind": null,
+    "output_state_id": null,
+    "cached": null,
+    "started_at": "2026-12-04T18:51:31.599924Z",
+    "finished_at": "2026-12-04T18:51:31.601151Z",
+    "error_json": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "task_id": "execute-0",
+    "position": 1,
+    "status": "succeeded",
+    "input_kind": "image",
+    "output_state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "cached": 0,
+    "started_at": "2026-12-04T18:51:31.602186Z",
+    "finished_at": "2026-12-04T18:51:39.925217Z",
+    "error_json": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "task_id": "prepare-instance",
+    "position": 2,
+    "status": "succeeded",
+    "input_kind": "state",
+    "output_state_id": null,
+    "cached": null,
+    "started_at": "2026-12-04T18:51:39.926429Z",
+    "finished_at": "2026-12-04T18:51:40.028807Z",
+    "error_json": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "task_id": "plan",
+    "position": 0,
+    "status": "succeeded",
+    "input_kind": null,
+    "output_state_id": null,
+    "cached": null,
+    "started_at": "2026-12-04T18:51:31.602762Z",
+    "finished_at": "2026-12-04T18:51:31.60463Z",
+    "error_json": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "task_id": "execute-0",
+    "position": 1,
+    "status": "succeeded",
+    "input_kind": "image",
+    "output_state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "cached": 0,
+    "started_at": "2026-12-04T18:51:31.606649Z",
+    "finished_at": "2026-12-04T18:51:39.960681Z",
+    "error_json": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "task_id": "prepare-instance",
+    "position": 2,
+    "status": "succeeded",
+    "input_kind": "state",
+    "output_state_id": null,
+    "cached": null,
+    "started_at": "2026-12-04T18:51:39.961599Z",
+    "finished_at": "2026-12-04T18:51:43.2119Z",
+    "error_json": null
+  }
+]
+
+SELECT state_id,count(*) AS records, image_id, size_bytes, use_count FROM states GROUP BY state_id
+[
+  {
+    "state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "records": 1,
+    "image_id": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "size_bytes": 40503761,
+    "use_count": 2
+  }
+]
+
+SELECT instance_id,state_id,status,runtime_id,runtime_dir FROM instances ORDER BY created_at
+[
+  {
+    "instance_id": "ed2fe64bd594c069610028ad4c625770",
+    "state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "status": "active",
+    "runtime_id": "485fd4a888c4c48381e26d96a95996ad08dd24f7fbe9e6b1a7fd028671948bb9",
+    "runtime_dir": "/historical/stage-2.4/E2-concurrency/run-02/store/jobs/4d9fc02fa7b15e1353f60d732500fb22/runtime_ab4e8a72fc3592a3f6f762a1538d05105716b604c3534078623171d1de6894f9"
+  },
+  {
+    "instance_id": "16cad968bd71206e879d8c9626a5eed2",
+    "state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "status": "active",
+    "runtime_id": "b454a38ea95eb28d952f8c2264778148010a96b8166cf7553536b0905dcf7f75",
+    "runtime_dir": "/historical/stage-2.4/E2-concurrency/run-02/store/jobs/d18feff38d56ff3e5355939d7eb65842/runtime_5a9fb3834d30f213bc3214f17f2f8eecb5b08015387cdd8e0a019de27916e62f"
+  }
+]
+
+SELECT operation_ref,source_ref,stage,target_path,runtime_ref FROM managed_runtime_operations ORDER BY target_path
+[
+  {
+    "operation_ref": "base_WUAAXMD74PPHDJ24CMVESGWVIK",
+    "source_ref": "508313bba0d88ea73148a7928421c765bfb1d0711622da97770181843893c954",
+    "stage": "ready",
+    "target_path": "/historical/stage-2.4/E2-concurrency/run-02/store/engines/postgres/sha256_97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9/base/508313bba0d88ea73148a7928421c765bfb1d0711622da97770181843893c954",
+    "runtime_ref": ""
+  },
+  {
+    "operation_ref": "runtime_ab4e8a72fc3592a3f6f762a1538d05105716b604c3534078623171d1de6894f9",
+    "source_ref": "508313bba0d88ea73148a7928421c765bfb1d0711622da97770181843893c954",
+    "stage": "running",
+    "target_path": "/historical/stage-2.4/E2-concurrency/run-02/store/jobs/4d9fc02fa7b15e1353f60d732500fb22/runtime_ab4e8a72fc3592a3f6f762a1538d05105716b604c3534078623171d1de6894f9",
+    "runtime_ref": "485fd4a888c4c48381e26d96a95996ad08dd24f7fbe9e6b1a7fd028671948bb9"
+  },
+  {
+    "operation_ref": "runtime_5a9fb3834d30f213bc3214f17f2f8eecb5b08015387cdd8e0a019de27916e62f",
+    "source_ref": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "stage": "running",
+    "target_path": "/historical/stage-2.4/E2-concurrency/run-02/store/jobs/d18feff38d56ff3e5355939d7eb65842/runtime_5a9fb3834d30f213bc3214f17f2f8eecb5b08015387cdd8e0a019de27916e62f",
+    "runtime_ref": "b454a38ea95eb28d952f8c2264778148010a96b8166cf7553536b0905dcf7f75"
+  }
+]
+
+SELECT job_id,seq,ts,type,status,task_id,message FROM prepare_events
+                     WHERE type IN ('status','task') OR message LIKE '%snapshot%' OR message LIKE '%cached%'
+                     OR message LIKE '%cache decision%' ORDER BY seq
+[
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 1,
+    "ts": "2026-12-04T18:51:31.592213Z",
+    "type": "status",
+    "status": "queued",
+    "task_id": null,
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 2,
+    "ts": "2026-12-04T18:51:31.592267Z",
+    "type": "status",
+    "status": "queued",
+    "task_id": null,
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 3,
+    "ts": "2026-12-04T18:51:31.594536Z",
+    "type": "status",
+    "status": "running",
+    "task_id": null,
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 4,
+    "ts": "2026-12-04T18:51:31.594571Z",
+    "type": "status",
+    "status": "running",
+    "task_id": null,
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 5,
+    "ts": "2026-12-04T18:51:31.600621Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "plan",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 6,
+    "ts": "2026-12-04T18:51:31.601879Z",
+    "type": "task",
+    "status": "succeeded",
+    "task_id": "plan",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 7,
+    "ts": "2026-12-04T18:51:31.602713Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 8,
+    "ts": "2026-12-04T18:51:31.603626Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "plan",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 9,
+    "ts": "2026-12-04T18:51:31.606302Z",
+    "type": "task",
+    "status": "succeeded",
+    "task_id": "plan",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 10,
+    "ts": "2026-12-04T18:51:31.610293Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 11,
+    "ts": "2026-12-04T18:51:32.103954Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 12,
+    "ts": "2026-12-04T18:51:32.117684Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 13,
+    "ts": "2026-12-04T18:51:33.103818Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 14,
+    "ts": "2026-12-04T18:51:33.117695Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 15,
+    "ts": "2026-12-04T18:51:34.103131Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 16,
+    "ts": "2026-12-04T18:51:34.116911Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 17,
+    "ts": "2026-12-04T18:51:34.604126Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 18,
+    "ts": "2026-12-04T18:51:34.6175Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 19,
+    "ts": "2026-12-04T18:51:35.60407Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 20,
+    "ts": "2026-12-04T18:51:35.617701Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 21,
+    "ts": "2026-12-04T18:51:36.603154Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 22,
+    "ts": "2026-12-04T18:51:36.617703Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 26,
+    "ts": "2026-12-04T18:51:36.84153Z",
+    "type": "log",
+    "status": null,
+    "task_id": null,
+    "message": "pg_ctl: stop for snapshot"
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 30,
+    "ts": "2026-12-04T18:51:37.341904Z",
+    "type": "log",
+    "status": null,
+    "task_id": null,
+    "message": "snapshot: start"
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 31,
+    "ts": "2026-12-04T18:51:37.480903Z",
+    "type": "log",
+    "status": null,
+    "task_id": null,
+    "message": "snapshot: complete"
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 32,
+    "ts": "2026-12-04T18:51:37.481444Z",
+    "type": "log",
+    "status": null,
+    "task_id": null,
+    "message": "pg_ctl: start after snapshot"
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 33,
+    "ts": "2026-12-04T18:51:37.616773Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 42,
+    "ts": "2026-12-04T18:51:38.117698Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 44,
+    "ts": "2026-12-04T18:51:39.117697Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 46,
+    "ts": "2026-12-04T18:51:39.926003Z",
+    "type": "task",
+    "status": "succeeded",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 47,
+    "ts": "2026-12-04T18:51:39.92698Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 48,
+    "ts": "2026-12-04T18:51:39.961289Z",
+    "type": "task",
+    "status": "succeeded",
+    "task_id": "execute-0",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 49,
+    "ts": "2026-12-04T18:51:39.962087Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 50,
+    "ts": "2026-12-04T18:51:40.029461Z",
+    "type": "task",
+    "status": "succeeded",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "4d9fc02fa7b15e1353f60d732500fb22",
+    "seq": 51,
+    "ts": "2026-12-04T18:51:40.029827Z",
+    "type": "status",
+    "status": "succeeded",
+    "task_id": null,
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 53,
+    "ts": "2026-12-04T18:51:40.462695Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 54,
+    "ts": "2026-12-04T18:51:41.463454Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 55,
+    "ts": "2026-12-04T18:51:42.463481Z",
+    "type": "task",
+    "status": "running",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 56,
+    "ts": "2026-12-04T18:51:43.212772Z",
+    "type": "task",
+    "status": "succeeded",
+    "task_id": "prepare-instance",
+    "message": null
+  },
+  {
+    "job_id": "d18feff38d56ff3e5355939d7eb65842",
+    "seq": 57,
+    "ts": "2026-12-04T18:51:43.21312Z",
+    "type": "status",
+    "status": "succeeded",
+    "task_id": null,
+    "message": null
+  }
+]
+
+Физические каталоги state и содержимое маркера
+[
+  {
+    "path": "/historical/stage-2.4/E2-concurrency/run-02/store/engines/postgres/sha256_97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9/states/43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "state_id": "43e6aa655d3d76463acdcc182889a514d8ca050e374bfb0f494dd95a5c49e194",
+    "entries": [
+      ".build.ok",
+      "pgdata"
+    ],
+    "pg_version": {
+      "pgdata/PG_VERSION": "17"
+    },
+    "marker": "ok",
+    "lock_exists": false
+  }
+]
+

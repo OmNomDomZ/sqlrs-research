@@ -1,0 +1,24 @@
+Историческая запись команд исходной серии. Пути /historical/… обозначают исходное окружение. Для нового запуска используйте REPRODUCIBILITY.md в корне комплекта.
+
+# Команды и параметры
+
+Исходный каталог /historical/sqlrs-source.
+Проверки: git status --porcelain=v1 -b --untracked-files=all и git rev-parse HEAD.
+Создание копии:
+git archive --format=tar 45e281ee987b5e591583b66cb64ec52b3d81dfc0 | tar -xf - -C /historical/stage-2.4/fault-model-tests/source
+
+Форматирование:
+gofmt -w source/backend/local-engine-go/internal/prepare/fault_model_research_test.go source/backend/local-engine-go/internal/prepare/queue/fault_model_research_test.go
+
+Команды прогона (из fault-model-tests):
+python3 run-tests.py initial new
+python3 run-tests.py check new
+python3 run-tests.py repeat-1 new
+python3 run-tests.py repeat-2 new
+python3 run-tests.py repeat-3 new
+python3 run-tests.py final regression
+
+Каждая группа запускается из source с GOFLAGS=-mod=readonly и TMPDIR=<fault-model-tests>/fixtures.
+Точные вызовы go test и exit codes приведены первыми и последними строками журналов.
+Существующие кэши Go используются со стандартными путями, модули и конфигурация копии не меняются.
+В архивной копии нет .git. Patch создаётся из двух новых файлов на пустую базу, остальные файлы сверены с git archive.

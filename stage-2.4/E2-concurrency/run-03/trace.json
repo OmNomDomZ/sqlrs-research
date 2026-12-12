@@ -1,0 +1,613 @@
+{
+  "case": "run-03",
+  "directory": "/historical/stage-2.4/E2-concurrency/run-03",
+  "prepares": [
+    {
+      "label": "A",
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "instance_id": "907037a47b7d4ec16052022f536b4cd1",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "client_start": "2026-12-04T18:51:44.042459+00:00",
+      "client_end": "2026-12-04T18:51:52.628209+00:00",
+      "elapsed_s": 8.585735,
+      "exit_code": 0,
+      "stdout": "DSN=[DSN REDACTED]\n",
+      "stderr": "dbms.image=postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 (source: command line)\nusing remote endpoint http://127.0.0.1:56324\nsubmitting prepare job\nwaiting for prepare job a4e2ea9593616ce868247e3e2e4edfe3\nprepare status: queued\nprepare status: running\nprepare task plan: running\nprepare task plan: succeeded\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare log: psql: start\nprepare log: psql: CREATE TABLE\nprepare log: psql: INSERT 0 1\nprepare log: pg_ctl: stop for snapshot\nprepare log: pg_ctl: waiting for server to shut down.... done\nprepare log: pg_ctl: server stopped\nprepare log: pg_ctl: pg_ctl: no server running\nprepare log: snapshot: start\nprepare log: snapshot: complete\nprepare log: pg_ctl: start after snapshot\nprepare log: pg_ctl: waiting for server to start....2026-12-04 18:51:50.360 UTC [91] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\nprepare log: pg_ctl: 2026-12-04 18:51:50.360 UTC [91] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprepare log: pg_ctl: 2026-12-04 18:51:50.360 UTC [91] LOG:  listening on IPv6 address \"::\", port 5432\nprepare log: pg_ctl: 2026-12-04 18:51:50.361 UTC [91] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprepare log: pg_ctl: 2026-12-04 18:51:50.363 UTC [94] LOG:  database system was shut down at 2026-12-04 18:51:49 UTC\nprepare log: pg_ctl: 2026-12-04 18:51:50.366 UTC [91] LOG:  database system is ready to accept connections\nprepare log: pg_ctl: done\nprepare log: pg_ctl: server started\nprepare log: pg_ctl: server started\nprepare log: pg_ctl: server started\nprepare task execute-0: succeeded\nprepare task prepare-instance: running\nprepare task prepare-instance: succeeded\n"
+    },
+    {
+      "label": "B",
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "instance_id": "625e6ff4d7fb1655687a88e4d15946df",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "client_start": "2026-12-04T18:51:44.042438+00:00",
+      "client_end": "2026-12-04T18:51:55.791751+00:00",
+      "elapsed_s": 11.749304,
+      "exit_code": 0,
+      "stdout": "DSN=[DSN REDACTED]\n",
+      "stderr": "dbms.image=postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 (source: command line)\nusing remote endpoint http://127.0.0.1:56324\nsubmitting prepare job\nwaiting for prepare job c78260d825466d6b6b6ec96ac6b18087\nprepare status: queued\nprepare status: running\nprepare task plan: running\nprepare task plan: succeeded\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: running\nprepare task execute-0: succeeded\nprepare task prepare-instance: running\nprepare task prepare-instance: running\nprepare task prepare-instance: running\nprepare task prepare-instance: running\nprepare task prepare-instance: succeeded\n"
+    }
+  ],
+  "sql": [
+    {
+      "label": "select-a",
+      "client_start": "2026-12-04T18:51:55.796695+00:00",
+      "client_end": "2026-12-04T18:51:55.917318+00:00",
+      "elapsed_s": 0.120606,
+      "exit_code": 0,
+      "stdout": "42\n",
+      "stderr": "using remote endpoint http://127.0.0.1:56324\n"
+    },
+    {
+      "label": "select-b",
+      "client_start": "2026-12-04T18:51:55.918012+00:00",
+      "client_end": "2026-12-04T18:51:56.027852+00:00",
+      "elapsed_s": 0.109829,
+      "exit_code": 0,
+      "stdout": "42\n",
+      "stderr": "using remote endpoint http://127.0.0.1:56324\n"
+    }
+  ],
+  "image": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "engine_pid": 73412,
+  "endpoint": "http://127.0.0.1:56324",
+  "health": {
+    "ok": true,
+    "version": "dev",
+    "instanceId": "70cdb9b046b222248e0aed3fb6cc3cf7",
+    "pid": 73412
+  },
+  "jobs": [
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "status": "succeeded",
+      "created_at": "2026-12-04T18:51:44.049472Z",
+      "started_at": "2026-12-04T18:51:44.051368Z",
+      "finished_at": "2026-12-04T18:51:55.722606Z",
+      "resolved_image_id": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "instance_id": "625e6ff4d7fb1655687a88e4d15946df",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "error_json": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "status": "succeeded",
+      "created_at": "2026-12-04T18:51:44.049532Z",
+      "started_at": "2026-12-04T18:51:44.051396Z",
+      "finished_at": "2026-12-04T18:51:52.586936Z",
+      "resolved_image_id": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "instance_id": "907037a47b7d4ec16052022f536b4cd1",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "error_json": null
+    }
+  ],
+  "tasks": [
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "task_id": "plan",
+      "position": 0,
+      "status": "succeeded",
+      "input_kind": null,
+      "output_state_id": null,
+      "cached": null,
+      "started_at": "2026-12-04T18:51:44.055708Z",
+      "finished_at": "2026-12-04T18:51:44.056999Z",
+      "error_json": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "task_id": "execute-0",
+      "position": 1,
+      "status": "succeeded",
+      "input_kind": "image",
+      "output_state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "cached": 0,
+      "started_at": "2026-12-04T18:51:44.05776Z",
+      "finished_at": "2026-12-04T18:51:52.480075Z",
+      "error_json": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "task_id": "prepare-instance",
+      "position": 2,
+      "status": "succeeded",
+      "input_kind": "state",
+      "output_state_id": null,
+      "cached": null,
+      "started_at": "2026-12-04T18:51:52.481336Z",
+      "finished_at": "2026-12-04T18:51:52.58557Z",
+      "error_json": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "task_id": "plan",
+      "position": 0,
+      "status": "succeeded",
+      "input_kind": null,
+      "output_state_id": null,
+      "cached": null,
+      "started_at": "2026-12-04T18:51:44.057544Z",
+      "finished_at": "2026-12-04T18:51:44.058839Z",
+      "error_json": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "task_id": "execute-0",
+      "position": 1,
+      "status": "succeeded",
+      "input_kind": "image",
+      "output_state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "cached": 0,
+      "started_at": "2026-12-04T18:51:44.059868Z",
+      "finished_at": "2026-12-04T18:51:52.509809Z",
+      "error_json": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "task_id": "prepare-instance",
+      "position": 2,
+      "status": "succeeded",
+      "input_kind": "state",
+      "output_state_id": null,
+      "cached": null,
+      "started_at": "2026-12-04T18:51:52.514617Z",
+      "finished_at": "2026-12-04T18:51:55.721559Z",
+      "error_json": null
+    }
+  ],
+  "state_rows": [
+    {
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "records": 1,
+      "image_id": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "size_bytes": 40503761,
+      "use_count": 2
+    }
+  ],
+  "instance_rows": [
+    {
+      "instance_id": "907037a47b7d4ec16052022f536b4cd1",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "status": "active",
+      "runtime_id": "54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704",
+      "runtime_dir": "/historical/stage-2.4/E2-concurrency/run-03/store/jobs/a4e2ea9593616ce868247e3e2e4edfe3/runtime_0fe03c13dc1c4c7fe6ff67b109e48d8b2895fba57bb614c38a6b433eec065659"
+    },
+    {
+      "instance_id": "625e6ff4d7fb1655687a88e4d15946df",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "status": "active",
+      "runtime_id": "547784b2094bc895f5a258e60b21775bc06f5c939f2d04bfbc34b25e38b52c93",
+      "runtime_dir": "/historical/stage-2.4/E2-concurrency/run-03/store/jobs/c78260d825466d6b6b6ec96ac6b18087/runtime_5b6a0ff659297987cb1ec29829eae82372a06d5475b45a9ef40ac5a1b7e8d6c2"
+    }
+  ],
+  "ops": [
+    {
+      "operation_ref": "base_HXMP7QOK2S4T7FI6CVW4UD5D5E",
+      "source_ref": "f846dcaf5ab71b52a146a224a331ed98f76c59d33a4715735af408506ce420e7",
+      "stage": "ready",
+      "target_path": "/historical/stage-2.4/E2-concurrency/run-03/store/engines/postgres/sha256_97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9/base/f846dcaf5ab71b52a146a224a331ed98f76c59d33a4715735af408506ce420e7",
+      "runtime_ref": ""
+    },
+    {
+      "operation_ref": "runtime_0fe03c13dc1c4c7fe6ff67b109e48d8b2895fba57bb614c38a6b433eec065659",
+      "source_ref": "f846dcaf5ab71b52a146a224a331ed98f76c59d33a4715735af408506ce420e7",
+      "stage": "running",
+      "target_path": "/historical/stage-2.4/E2-concurrency/run-03/store/jobs/a4e2ea9593616ce868247e3e2e4edfe3/runtime_0fe03c13dc1c4c7fe6ff67b109e48d8b2895fba57bb614c38a6b433eec065659",
+      "runtime_ref": "54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704"
+    },
+    {
+      "operation_ref": "runtime_5b6a0ff659297987cb1ec29829eae82372a06d5475b45a9ef40ac5a1b7e8d6c2",
+      "source_ref": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "stage": "running",
+      "target_path": "/historical/stage-2.4/E2-concurrency/run-03/store/jobs/c78260d825466d6b6b6ec96ac6b18087/runtime_5b6a0ff659297987cb1ec29829eae82372a06d5475b45a9ef40ac5a1b7e8d6c2",
+      "runtime_ref": "547784b2094bc895f5a258e60b21775bc06f5c939f2d04bfbc34b25e38b52c93"
+    }
+  ],
+  "events": [
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 1,
+      "ts": "2026-12-04T18:51:44.049472Z",
+      "type": "status",
+      "status": "queued",
+      "task_id": null,
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 2,
+      "ts": "2026-12-04T18:51:44.049532Z",
+      "type": "status",
+      "status": "queued",
+      "task_id": null,
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 3,
+      "ts": "2026-12-04T18:51:44.051368Z",
+      "type": "status",
+      "status": "running",
+      "task_id": null,
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 4,
+      "ts": "2026-12-04T18:51:44.051396Z",
+      "type": "status",
+      "status": "running",
+      "task_id": null,
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 5,
+      "ts": "2026-12-04T18:51:44.056445Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "plan",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 6,
+      "ts": "2026-12-04T18:51:44.05746Z",
+      "type": "task",
+      "status": "succeeded",
+      "task_id": "plan",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 7,
+      "ts": "2026-12-04T18:51:44.058162Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "plan",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 8,
+      "ts": "2026-12-04T18:51:44.058611Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 9,
+      "ts": "2026-12-04T18:51:44.059552Z",
+      "type": "task",
+      "status": "succeeded",
+      "task_id": "plan",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 10,
+      "ts": "2026-12-04T18:51:44.06038Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 11,
+      "ts": "2026-12-04T18:51:44.560205Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 12,
+      "ts": "2026-12-04T18:51:44.560687Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 13,
+      "ts": "2026-12-04T18:51:45.559593Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 14,
+      "ts": "2026-12-04T18:51:45.56076Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 15,
+      "ts": "2026-12-04T18:51:46.560105Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 16,
+      "ts": "2026-12-04T18:51:46.560886Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 17,
+      "ts": "2026-12-04T18:51:47.560179Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 18,
+      "ts": "2026-12-04T18:51:47.560753Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 19,
+      "ts": "2026-12-04T18:51:48.560181Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 20,
+      "ts": "2026-12-04T18:51:48.560719Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 24,
+      "ts": "2026-12-04T18:51:49.418369Z",
+      "type": "log",
+      "status": null,
+      "task_id": null,
+      "message": "pg_ctl: stop for snapshot"
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 25,
+      "ts": "2026-12-04T18:51:49.560881Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 29,
+      "ts": "2026-12-04T18:51:49.910149Z",
+      "type": "log",
+      "status": null,
+      "task_id": null,
+      "message": "snapshot: start"
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 30,
+      "ts": "2026-12-04T18:51:50.037047Z",
+      "type": "log",
+      "status": null,
+      "task_id": null,
+      "message": "snapshot: complete"
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 31,
+      "ts": "2026-12-04T18:51:50.037798Z",
+      "type": "log",
+      "status": null,
+      "task_id": null,
+      "message": "pg_ctl: start after snapshot"
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 40,
+      "ts": "2026-12-04T18:51:50.560754Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 42,
+      "ts": "2026-12-04T18:51:51.560744Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 44,
+      "ts": "2026-12-04T18:51:52.480899Z",
+      "type": "task",
+      "status": "succeeded",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 45,
+      "ts": "2026-12-04T18:51:52.481906Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 46,
+      "ts": "2026-12-04T18:51:52.513782Z",
+      "type": "task",
+      "status": "succeeded",
+      "task_id": "execute-0",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 47,
+      "ts": "2026-12-04T18:51:52.515494Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 48,
+      "ts": "2026-12-04T18:51:52.586329Z",
+      "type": "task",
+      "status": "succeeded",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "a4e2ea9593616ce868247e3e2e4edfe3",
+      "seq": 49,
+      "ts": "2026-12-04T18:51:52.586936Z",
+      "type": "status",
+      "status": "succeeded",
+      "task_id": null,
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 51,
+      "ts": "2026-12-04T18:51:53.017076Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 52,
+      "ts": "2026-12-04T18:51:54.017063Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 53,
+      "ts": "2026-12-04T18:51:55.017058Z",
+      "type": "task",
+      "status": "running",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 54,
+      "ts": "2026-12-04T18:51:55.722316Z",
+      "type": "task",
+      "status": "succeeded",
+      "task_id": "prepare-instance",
+      "message": null
+    },
+    {
+      "job_id": "c78260d825466d6b6b6ec96ac6b18087",
+      "seq": 55,
+      "ts": "2026-12-04T18:51:55.722606Z",
+      "type": "status",
+      "status": "succeeded",
+      "task_id": null,
+      "message": null
+    }
+  ],
+  "snapshots": [
+    {
+      "path": "/historical/stage-2.4/E2-concurrency/run-03/store/engines/postgres/sha256_97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9/states/a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "state_id": "a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262",
+      "entries": [
+        ".build.ok",
+        "pgdata"
+      ],
+      "pg_version": {
+        "pgdata/PG_VERSION": "17"
+      },
+      "marker": "ok",
+      "lock_exists": false
+    }
+  ],
+  "containers": [
+    {
+      "container_id": "547784b2094bc895f5a258e60b21775bc06f5c939f2d04bfbc34b25e38b52c93",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "status": "running",
+      "mounts": [
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": true,
+          "Source": "/historical/stage-2.4/E2-concurrency/run-03/store/jobs/c78260d825466d6b6b6ec96ac6b18087/runtime_5b6a0ff659297987cb1ec29829eae82372a06d5475b45a9ef40ac5a1b7e8d6c2",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/sqlrs/scripts",
+          "Mode": "ro",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "/historical/stage-2.4/E2-concurrency/run-03/workspace",
+          "Type": "bind"
+        }
+      ]
+    },
+    {
+      "container_id": "54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "status": "running",
+      "mounts": [
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": true,
+          "Source": "/historical/stage-2.4/E2-concurrency/run-03/store/jobs/a4e2ea9593616ce868247e3e2e4edfe3/runtime_0fe03c13dc1c4c7fe6ff67b109e48d8b2895fba57bb614c38a6b433eec065659",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/sqlrs/scripts",
+          "Mode": "ro",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "/historical/stage-2.4/E2-concurrency/run-03/workspace",
+          "Type": "bind"
+        }
+      ]
+    }
+  ],
+  "completed_at": "2026-12-04T18:51:56.140119+00:00"
+}

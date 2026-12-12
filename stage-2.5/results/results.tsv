@@ -1,0 +1,5 @@
+scenario	coordination	wait_A	active_A	finished_A	status_A	wait_B	active_B	finished_B	status_B	wait_C	active_C	finished_C	status_C	wait_total	makespan	outage	recovery_to_publication	recovery_to_job_finish	lookup	transform	repeat_transform	snapshot	repeat_snapshot	prove	repeat_prove	publish	repeat_publish	reconcile	discard	clone	preparation_operations	repeat_operations	publications_S1	publications_S2	catalog_rows	remaining_drafts	remaining_locks	instances	obstacle
+none	global	0	12	12	succeeded	10	3	13	succeeded	11	12	23	succeeded	21	23				3	2	0	2	0	2	0	2	0	0	0	3	8	0	1	1	2	0	0	3	
+none	local	0	12	12	succeeded	10	3	13	succeeded	0	12	12	succeeded	10	13				3	2	0	2	0	2	0	2	0	0	0	3	8	0	1	1	2	0	0	3	
+after_snapshot	global	0	22	26	succeeded	24	3	27	succeeded	25	12	37	succeeded	49	37	4	12	14	3	3	1	3	1	2	0	2	0	1	1	3	10	2	1	1	2	0	0	3	
+after_snapshot	local	0	22	26	succeeded	24	3	27	succeeded	0	12	12	succeeded	24	27	4	12	14	3	3	1	3	1	2	0	2	0	1	1	3	10	2	1	1	2	0	0	3	

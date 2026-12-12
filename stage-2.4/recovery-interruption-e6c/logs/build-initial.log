@@ -1,0 +1,3 @@
+# github.com/sqlrs/engine-local/internal/prepare [github.com/sqlrs/engine-local/internal/prepare.test]
+backend/local-engine-go/internal/prepare/recovery_interruption_e6c_test.go:193:34: cannot use files (variable of struct type e6cStateFS) as *fakeStateFS value in struct literal
+backend/local-engine-go/internal/prepare/recovery_interruption_e6c_test.go:193:50: cannot use rt (variable of type *e6cRuntime) as *fakeRuntime value in struct literal

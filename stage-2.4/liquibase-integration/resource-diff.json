@@ -1,0 +1,34 @@
+[
+  {
+    "resource": "containers",
+    "before": 20,
+    "after": 20,
+    "added": [],
+    "removed": [],
+    "changed_existing_state": {}
+  },
+  {
+    "resource": "images",
+    "before": 98,
+    "after": 100,
+    "added": [
+      "sha256:060f96efff4811ccf03957ff3160f21ea04139b89940640f8ad54a065cdc6906",
+      "sha256:88f155232187f5359129c1e106c42febc0e0d28728f540481da33b80f825057a"
+    ],
+    "removed": []
+  },
+  {
+    "resource": "volumes",
+    "before": 108,
+    "after": 108,
+    "added": [],
+    "removed": []
+  },
+  {
+    "resource": "networks",
+    "before": 5,
+    "after": 5,
+    "added": [],
+    "removed": []
+  }
+]

@@ -1,0 +1,7 @@
+# Запуск из каталога stage-2.5. Требуется Python 3.13.
+model_run=$(mktemp -d)
+python3 -B model.py "$model_run/results"
+python3 -B -m unittest -v > "$model_run/tests.log" 2>&1
+for artifact in results/*.json results/results.tsv; do
+  cmp "$artifact" "$model_run/$artifact" || exit 1
+done

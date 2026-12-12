@@ -1,0 +1,17 @@
+cwd=/historical/sqlrs-source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -v -run '^(TestExecuteStateTaskWaitsForStateBuild|TestExecuteStateTaskRebuildsWhenMarkerStale|TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit|TestExecuteStateTaskCreatesBuildMarker|TestRecoverQueuedJob|TestManagedActivationFailureDoesNotPublish)$'
+started=2026-12-05T01:46:35.926091+07:00
+go: downloading github.com/jackc/pgx/v5 v5.10.0
+go: downloading modernc.org/sqlite v1.29.0
+go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: downloading golang.org/x/text v0.29.0
+go: downloading github.com/jackc/pgpassfile v1.0.0
+# github.com/sqlrs/engine-local/internal/prepare
+../../stage-2.4/go-mod/github.com/jackc/pgx/v5@v5.10.0/pgconn/auth_scram.go:33:2: golang.org/x/text@v0.29.0: read "https://proxy.golang.org/golang.org/x/text/@v/v0.29.0.zip": unexpected EOF
+# github.com/sqlrs/engine-local/internal/prepare
+backend/local-engine-go/internal/sqliteconn/connector.go:15:2: modernc.org/sqlite@v1.29.0: read "https://proxy.golang.org/modernc.org/sqlite/@v/v1.29.0.zip": unexpected EOF
+FAIL	github.com/sqlrs/engine-local/internal/prepare [setup failed]
+FAIL
+finished=2026-12-05T01:46:51.930154+07:00
+exit_code=1
+elapsed_s=16.005967

@@ -1,0 +1,28 @@
+client:
+    output: human
+    retries: 1
+    timeout: 30s
+defaultProfile: local
+engine:
+    storePath: /historical/stage-2.4/E1-isolation/retained-history/store
+orchestrator:
+    daemonPath: /historical/stage-2.4/bin-retry/sqlrs-engine
+    idleTimeout: 120s
+    runDir: ${StateDir}/run
+    startupTimeout: 5s
+profiles:
+    stage24:
+        mode: remote
+        autostart: false
+        auth:
+            tokenEnv: STAGE24_ENGINE_BEARER
+        sourceSync:
+            mode: "off"
+    local:
+        auth:
+            mode: fileToken
+        autostart: true
+        endpoint: auto
+        mode: local
+snapshot:
+    backend: copy

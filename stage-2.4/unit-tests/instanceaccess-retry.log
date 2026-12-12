@@ -1,0 +1,24 @@
+cwd=/historical/sqlrs-source
+command=go test ./backend/local-engine-go/internal/instanceaccess -count=1 -v -run '^(TestPublicationRecoveryRefusesLostEvidence|TestPublicationRecoveryRetainsExactIntent|TestActivationCancellationAfterProofAndMissingSecret)$'
+started=2026-12-05T01:48:50.633408+07:00
+=== RUN   TestActivationCancellationAfterProofAndMissingSecret
+--- PASS: TestActivationCancellationAfterProofAndMissingSecret (0.02s)
+=== RUN   TestPublicationRecoveryRefusesLostEvidence
+=== RUN   TestPublicationRecoveryRefusesLostEvidence/missing-intent
+=== RUN   TestPublicationRecoveryRefusesLostEvidence/missing-operation
+=== RUN   TestPublicationRecoveryRefusesLostEvidence/retired-operation
+=== RUN   TestPublicationRecoveryRefusesLostEvidence/corrupt-operation
+=== RUN   TestPublicationRecoveryRefusesLostEvidence/missing-secret
+--- PASS: TestPublicationRecoveryRefusesLostEvidence (0.07s)
+    --- PASS: TestPublicationRecoveryRefusesLostEvidence/missing-intent (0.01s)
+    --- PASS: TestPublicationRecoveryRefusesLostEvidence/missing-operation (0.01s)
+    --- PASS: TestPublicationRecoveryRefusesLostEvidence/retired-operation (0.01s)
+    --- PASS: TestPublicationRecoveryRefusesLostEvidence/corrupt-operation (0.01s)
+    --- PASS: TestPublicationRecoveryRefusesLostEvidence/missing-secret (0.01s)
+=== RUN   TestPublicationRecoveryRetainsExactIntent
+--- PASS: TestPublicationRecoveryRetainsExactIntent (0.01s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/instanceaccess	1.614s
+finished=2026-12-05T01:48:52.532177+07:00
+exit_code=0
+elapsed_s=1.898737

@@ -1,0 +1,107 @@
+=== RUN   TestFaultModelE3StateRegistration
+=== RUN   TestFaultModelE3StateRegistration/registration_error
+2026/12/13 01:05:05 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=postgres:test task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb cached=false
+2026/12/13 01:05:05 prepare job=job-1 snapshot start dir=/historical/system-temp/T/TestFaultModelE3StateRegistrationregistration_error697288771/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+2026/12/13 01:05:05 prepare job=job-1 snapshot complete dir=/historical/system-temp/T/TestFaultModelE3StateRegistrationregistration_error697288771/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+    fault_model_research_test.go:176: CreateState boundary: snapshot present, lock present, marker absent, snapshot calls=1
+    fault_model_research_test.go:177: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:193: returned code=internal_error message=cannot store state details=injected fixture failure
+    fault_model_research_test.go:206: snapshot path removed on ordinary error return
+    fault_model_research_test.go:212: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:215: cache hit=false Snapshot calls=1 CreateState calls=1 lock absent
+=== RUN   TestFaultModelE3StateRegistration/snapshot_seal_and_lock_without_state
+2026/12/13 01:05:05 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=37a5dfd8bf225d66f96a21f994a0936aa491b441d4145769ebd9a1e1857261c3 task_hash=34dd541967ce17e05a8e7c420e4a1688868838bf52e184df28babf1de7375ed4 output_state=260daa7691ecc872e96bda23e1bfe058ef45f53f52e99ae070667f926db2589f cached=false
+    fault_model_research_test.go:269: observation=203.73925ms context=context deadline exceeded result="" error=&{Code:cancelled Message:task cancelled Details:} Snapshot=0 CreateState=0
+    fault_model_research_test.go:275: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:280: cache miss; seal, snapshot and lock preserved; marker absent
+--- PASS: TestFaultModelE3StateRegistration (0.27s)
+    --- PASS: TestFaultModelE3StateRegistration/registration_error (0.02s)
+    --- PASS: TestFaultModelE3StateRegistration/snapshot_seal_and_lock_without_state (0.25s)
+=== RUN   TestFaultModelE4MissingMarker
+=== RUN   TestFaultModelE4MissingMarker/marker_write_error
+2026/12/13 01:05:06 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=postgres:test task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb cached=false
+2026/12/13 01:05:06 prepare job=job-1 snapshot start dir=/historical/system-temp/T/TestFaultModelE4MissingMarkermarker_write_error192216110/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+2026/12/13 01:05:06 prepare job=job-1 snapshot complete dir=/historical/system-temp/T/TestFaultModelE4MissingMarkermarker_write_error192216110/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+    fault_model_research_test.go:176: CreateState boundary: snapshot present, lock present, marker absent, snapshot calls=1
+    fault_model_research_test.go:177: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:184: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:193: returned code=internal_error message=cannot write state marker details=open /historical/system-temp/T/TestFaultModelE4MissingMarkermarker_write_error192216110/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb/.build.ok: is a directory
+    fault_model_research_test.go:203: snapshot preserved; marker path is an invalid directory
+    fault_model_research_test.go:212: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:215: cache hit=true Snapshot calls=1 CreateState calls=1 lock absent
+=== RUN   TestFaultModelE4MissingMarker/persisted_state_without_marker
+2026/12/13 01:05:06 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=9c891b31a3e90b41a4d395380dd61a2138508ca2daa8283690c548795c7f340c task_hash=34dd541967ce17e05a8e7c420e4a1688868838bf52e184df28babf1de7375ed4 output_state=02875eb833548980e39977265ecae8a15753044be7d0e5130f86082c8bab642f cached=true
+2026/12/13 01:05:06 prepare job=job-1 task=execute-0 cached output_state=02875eb833548980e39977265ecae8a15753044be7d0e5130f86082c8bab642f
+    fault_model_research_test.go:325: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:328: after reopening: hit=true, Snapshot=0, CreateState=0, seal accepted, snapshot unchanged, marker absent
+--- PASS: TestFaultModelE4MissingMarker (0.06s)
+    --- PASS: TestFaultModelE4MissingMarker/marker_write_error (0.01s)
+    --- PASS: TestFaultModelE4MissingMarker/persisted_state_without_marker (0.05s)
+=== RUN   TestFaultModelE6RepeatedRecover
+=== RUN   TestFaultModelE6RepeatedRecover/psql_queue_reopen
+    fault_model_research_test.go:367: Recover 1: injected queue read error; job=original-job status=queued Snapshot=0 Start=0 SQL=0
+    fault_model_research_test.go:368: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:367: Recover 2: injected queue read error; job=original-job status=queued Snapshot=0 Start=0 SQL=0
+    fault_model_research_test.go:368: SQLite states=0 instances=0 use_count=0
+2026/12/13 01:05:06 prepare job=original-job recover status=queued
+2026/12/13 01:05:06 prepare job=original-job running
+2026/12/13 01:05:06 prepare job=original-job planned tasks count=4 state_id=2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+2026/12/13 01:05:06 prepare job=original-job stored tasks count=4
+2026/12/13 01:05:06 prepare job=original-job task=plan status=running
+2026/12/13 01:05:06 prepare job=original-job task=plan status=succeeded
+2026/12/13 01:05:06 prepare job=original-job task=resolve-image status=running
+2026/12/13 01:05:06 prepare job=original-job task=resolve-image status=succeeded
+2026/12/13 01:05:06 prepare job=original-job task=execute-0 status=running
+2026/12/13 01:05:06 prepare job=original-job state cache decision task=execute-0 input_kind=image input_id=image-1@sha256:resolved task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576 cached=false
+2026/12/13 01:05:06 prepare job=original-job runtime start input_kind=image input_id=image-1@sha256:resolved image=image-1@sha256:resolved
+2026/12/13 01:05:06 prepare job=original-job runtime start state_store_root=/historical/system-temp/T/TestFaultModelE6RepeatedRecoverpsql_queue_reopen1450837589/001
+2026/12/13 01:05:06 prepare job=original-job runtime start runtime_dir=/historical/system-temp/T/TestFaultModelE6RepeatedRecoverpsql_queue_reopen1450837589/001/jobs/original-job/runtime
+2026/12/13 01:05:06 prepare job=original-job postmaster.pid not found in runtime dir=/historical/system-temp/T/TestFaultModelE6RepeatedRecoverpsql_queue_reopen1450837589/001/jobs/original-job/runtime
+2026/12/13 01:05:06 prepare job=original-job runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/13 01:05:06 prepare job=original-job snapshot start dir=/historical/system-temp/T/TestFaultModelE6RepeatedRecoverpsql_queue_reopen1450837589/001/engines/image-1/sha256_resolved/states/2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+2026/12/13 01:05:06 prepare job=original-job snapshot complete dir=/historical/system-temp/T/TestFaultModelE6RepeatedRecoverpsql_queue_reopen1450837589/001/engines/image-1/sha256_resolved/states/2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+2026/12/13 01:05:06 prepare job=original-job task=execute-0 status=succeeded
+2026/12/13 01:05:06 prepare job=original-job task=prepare-instance status=running
+2026/12/13 01:05:06 prepare job=original-job task=prepare-instance status=succeeded
+2026/12/13 01:05:06 prepare job=original-job succeeded instance=c02449e953fb758886b3ab3bb45e6a7b state=2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+    fault_model_research_test.go:380: SQLite states=1 instances=1 use_count=1
+    fault_model_research_test.go:387: Recover 3 and 4: job=original-job status=succeeded Snapshot=1 CreateState=1 Start=1 SQL=1 events=23/23
+    fault_model_research_test.go:395: terminal state marker preserved
+    fault_model_research_test.go:396: SQLite states=1 instances=1 use_count=1
+=== RUN   TestFaultModelE6RepeatedRecover/lb_pauses_once
+2026/12/13 01:05:06 prepare job=interrupted-lb recover status=running
+2026/12/13 01:05:06 prepare job=interrupted-lb normal container path paused: interrupted container job awaits explicit reconciliation
+    fault_model_research_test.go:417: lb job=interrupted-lb status=recovery_required events=1/1 runtime starts=0 snapshot calls=0 fixture SQL=0
+    fault_model_research_test.go:423: SQLite states=0 instances=0 use_count=0
+--- PASS: TestFaultModelE6RepeatedRecover (0.05s)
+    --- PASS: TestFaultModelE6RepeatedRecover/psql_queue_reopen (0.04s)
+    --- PASS: TestFaultModelE6RepeatedRecover/lb_pauses_once (0.01s)
+=== RUN   TestFaultModelE7ActivationIntent
+    fault_model_research_test.go:468: instance_access absent
+    fault_model_research_test.go:470: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:482: instance_access=verified
+    fault_model_research_test.go:486: injected publish error classified as managed access unavailable
+    fault_model_research_test.go:487: instance_access=verified
+    fault_model_research_test.go:489: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:508: ResumePublication: operation=fault-model-operation runtime=fault-model-runtime physical binding unchanged
+    fault_model_research_test.go:513: instance_access=verified
+    fault_model_research_test.go:515: SQLite states=1 instances=1 use_count=1
+    fault_model_research_test.go:524: one instance created, use_count incremented once, state bytes/marker/seal retained
+--- PASS: TestFaultModelE7ActivationIntent (0.07s)
+=== RUN   TestFaultModelE8CleanupPreservesSnapshot
+    fault_model_research_test.go:567: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:573: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:574: Stop failed: operation retired, clone retained, snapshot/marker/seal unchanged
+    fault_model_research_test.go:579: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:586: Stop succeeded: clone removed, snapshot/marker/seal unchanged, new clone contains 42
+--- PASS: TestFaultModelE8CleanupPreservesSnapshot (0.04s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	1.036s
+=== RUN   TestFaultModelE5LiquibasePublicationRollback
+    fault_model_research_test.go:94: before: {states:0 executionBindings:0 adapterBindings:0 evidence:0 decisions:0 links:0 instances:0 task:running phase:exec_completed resolution: cursorKind:image cursorID:sha256:1111111111111111111111111111111111111111111111111111111111111111 position:0}
+    fault_model_research_test.go:111: injected final UPDATE failed: invalid common transformation attempt transition
+    fault_model_research_test.go:118: rolled back: {states:0 executionBindings:0 adapterBindings:0 evidence:0 decisions:0 links:0 instances:0 task:running phase:exec_completed resolution: cursorKind:image cursorID:sha256:1111111111111111111111111111111111111111111111111111111111111111 position:0}; snapshot and marker unchanged
+    fault_model_research_test.go:135: retry and replay: {states:1 executionBindings:1 adapterBindings:1 evidence:1 decisions:1 links:3 instances:0 task:succeeded phase:closed resolution:published cursorKind:state cursorID:2222222222222222222222222222222222222222222222222222222222222222 position:1}; one cursor advance; original snapshot and marker retained
+--- PASS: TestFaultModelE5LiquibasePublicationRollback (0.09s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare/queue	0.854s

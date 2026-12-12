@@ -1,0 +1,47 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^TestFaultModelE6RepeatedRecover$'
+started=2026-12-05T02:19:11.718957+07:00
+=== RUN   TestFaultModelE6RepeatedRecover
+=== RUN   TestFaultModelE6RepeatedRecover/psql_queue_reopen
+    fault_model_research_test.go:367: Recover 1: injected queue read error; job=original-job status=queued Snapshot=0 Start=0 SQL=0
+    fault_model_research_test.go:368: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:367: Recover 2: injected queue read error; job=original-job status=queued Snapshot=0 Start=0 SQL=0
+    fault_model_research_test.go:368: SQLite states=0 instances=0 use_count=0
+2026/12/05 02:19:12 prepare job=original-job recover status=queued
+2026/12/05 02:19:12 prepare job=original-job running
+2026/12/05 02:19:12 prepare job=original-job planned tasks count=4 state_id=2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+2026/12/05 02:19:12 prepare job=original-job stored tasks count=4
+2026/12/05 02:19:12 prepare job=original-job task=plan status=running
+2026/12/05 02:19:12 prepare job=original-job task=plan status=succeeded
+2026/12/05 02:19:12 prepare job=original-job task=resolve-image status=running
+2026/12/05 02:19:12 prepare job=original-job task=resolve-image status=succeeded
+2026/12/05 02:19:12 prepare job=original-job task=execute-0 status=running
+2026/12/05 02:19:12 prepare job=original-job state cache decision task=execute-0 input_kind=image input_id=image-1@sha256:resolved task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576 cached=false
+2026/12/05 02:19:12 prepare job=original-job runtime start input_kind=image input_id=image-1@sha256:resolved image=image-1@sha256:resolved
+2026/12/05 02:19:12 prepare job=original-job runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE6RepeatedRecoverpsql_queue_reopen257424046/001
+2026/12/05 02:19:12 prepare job=original-job runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE6RepeatedRecoverpsql_queue_reopen257424046/001/jobs/original-job/runtime
+2026/12/05 02:19:12 prepare job=original-job postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE6RepeatedRecoverpsql_queue_reopen257424046/001/jobs/original-job/runtime
+2026/12/05 02:19:12 prepare job=original-job runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:12 prepare job=original-job snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE6RepeatedRecoverpsql_queue_reopen257424046/001/engines/image-1/sha256_resolved/states/2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+2026/12/05 02:19:12 prepare job=original-job snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE6RepeatedRecoverpsql_queue_reopen257424046/001/engines/image-1/sha256_resolved/states/2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+2026/12/05 02:19:12 prepare job=original-job task=execute-0 status=succeeded
+2026/12/05 02:19:12 prepare job=original-job task=prepare-instance status=running
+2026/12/05 02:19:12 prepare job=original-job task=prepare-instance status=succeeded
+2026/12/05 02:19:12 prepare job=original-job succeeded instance=cbee0afb4d5f9535cb27ee3c8155fd9c state=2351c4fa42039477eddf2e8ffd99ac63a86d6b7a65f3d1383244529f13452576
+    fault_model_research_test.go:380: SQLite states=1 instances=1 use_count=1
+    fault_model_research_test.go:387: Recover 3 and 4: job=original-job status=succeeded Snapshot=1 CreateState=1 Start=1 SQL=1 events=23/23
+    fault_model_research_test.go:395: terminal state marker preserved
+    fault_model_research_test.go:396: SQLite states=1 instances=1 use_count=1
+=== RUN   TestFaultModelE6RepeatedRecover/lb_pauses_once
+2026/12/05 02:19:12 prepare job=interrupted-lb recover status=running
+2026/12/05 02:19:12 prepare job=interrupted-lb normal container path paused: interrupted container job awaits explicit reconciliation
+    fault_model_research_test.go:417: lb job=interrupted-lb status=recovery_required events=1/1 runtime starts=0 snapshot calls=0 fixture SQL=0
+    fault_model_research_test.go:423: SQLite states=0 instances=0 use_count=0
+--- PASS: TestFaultModelE6RepeatedRecover (0.04s)
+    --- PASS: TestFaultModelE6RepeatedRecover/psql_queue_reopen (0.03s)
+    --- PASS: TestFaultModelE6RepeatedRecover/lb_pauses_once (0.01s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	0.255s
+finished=2026-12-05T02:19:12.387740+07:00
+exit_code=0
+elapsed_s=0.668744

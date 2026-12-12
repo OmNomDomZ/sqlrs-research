@@ -1,0 +1,10 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/snapshot -count=1 -timeout=90s -v -run '^TestCopyManagerCloneSnapshotDestroy$'
+started=2026-12-05T02:19:13.732825+07:00
+=== RUN   TestCopyManagerCloneSnapshotDestroy
+--- PASS: TestCopyManagerCloneSnapshotDestroy (0.00s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/snapshot	0.263s
+finished=2026-12-05T02:19:14.204404+07:00
+exit_code=0
+elapsed_s=0.471530

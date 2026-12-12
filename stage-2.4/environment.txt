@@ -1,0 +1,23 @@
+Начало запуска тестов: 2026-12-05T01:46:30.496855+07:00
+Зафиксировано: 2026-12-05T01:52:25.653525+07:00
+HEAD: 45e281ee987b5e591583b66cb64ec52b3d81dfc0
+ОС: macOS 15.7.9 (24G830)
+Ядро и архитектура: Darwin 24.6.0 arm64
+Go: go version go1.27.3 darwin/arm64
+Docker, клиент/daemon: 28.1.1 / 28.1.1
+Docker context: desktop-linux
+Docker VM: Docker Desktop | aarch64
+Backend снимков: copy, runtime: docker, уровень журнала: debug.
+Образ PostgreSQL 17: sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 ["postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"] linux/arm64
+Версия PostgreSQL по журналу работающего контейнера: 17.12 (Debian 17.12-1.pgdg13+1), Linux arm64.
+Liquibase не использовался на реальном стенде. Unit-тесты группы очереди используют тестовые записи.
+Один engine на опыт, loopback 127.0.0.1 с динамическим портом. CLI подключён к явно выбранному адресу, автозапуск выключен.
+У engine отдельные SQLRS_STATE_STORE, SQLRS_STATE_DB, engine.json, run-dir для каждого опыта. До prepare проверены lsof, /v1/health и effective config.
+Время shell в UTC+07:00. Временные отметки trace.json и SQLite приведены в UTC. Длительности клиентов — Python monotonic_ns от запуска процесса до возврата.
+Корень материалов: /historical/stage-2.4
+Бинарники: /historical/stage-2.4/bin-retry
+Журналы тестов: /historical/stage-2.4/unit-tests
+E1: /historical/stage-2.4/E1-isolation
+E2: /historical/stage-2.4/E2-concurrency
+E1-retained: /historical/stage-2.4/E1-isolation/retained-history
+В первом E1 и во всех E2 штатный лимит истории 2. В повторе E1 лимит 3. Остальные настройки одинаковы.

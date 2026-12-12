@@ -1,0 +1,4 @@
+run-01 quick_check=ok; state, use count, instance and job match trace
+run-02 quick_check=ok; state, use count, instance and job match trace
+run-03 quick_check=ok; state, use count, instance and job match trace
+Required artifacts present; 9 phase logs; 3 verified trials

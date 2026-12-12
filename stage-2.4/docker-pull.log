@@ -1,0 +1,44 @@
+17: Pulling from library/postgres
+48fb00926fe4: Pulling fs layer
+d559d1e2afaf: Pulling fs layer
+e5c042577bc7: Pulling fs layer
+005685b0ea94: Pulling fs layer
+7372181ec109: Pulling fs layer
+c2f2b177da61: Pulling fs layer
+9f6ae4f0c797: Pulling fs layer
+a0e16054135d: Pulling fs layer
+337781fe71b6: Pulling fs layer
+21efb633ce7d: Pulling fs layer
+36f158cd9d76: Pulling fs layer
+26e61be0dfcc: Pulling fs layer
+cc4b164bad34: Pulling fs layer
+d559d1e2afaf: Download complete
+005685b0ea94: Download complete
+a0e16054135d: Download complete
+7372181ec109: Download complete
+e5c042577bc7: Download complete
+c2f2b177da61: Download complete
+36f158cd9d76: Download complete
+21efb633ce7d: Download complete
+26e61be0dfcc: Download complete
+cc4b164bad34: Download complete
+9f6ae4f0c797: Download complete
+48fb00926fe4: Download complete
+7372181ec109: Pull complete
+48fb00926fe4: Pull complete
+21efb633ce7d: Pull complete
+9f6ae4f0c797: Pull complete
+a0e16054135d: Pull complete
+e5c042577bc7: Pull complete
+26e61be0dfcc: Pull complete
+cc4b164bad34: Pull complete
+337781fe71b6: Download complete
+d559d1e2afaf: Pull complete
+005685b0ea94: Pull complete
+c2f2b177da61: Pull complete
+36f158cd9d76: Pull complete
+337781fe71b6: Pull complete
+Digest: sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+Status: Downloaded newer image for postgres:17
+docker.io/library/postgres:17
+exit_code=0

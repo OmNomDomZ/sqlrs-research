@@ -1,0 +1,10 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^TestFaultModelE3StateRegistration$'
+started=2026-12-05T02:18:00.070414+07:00
+# github.com/sqlrs/engine-local/internal/prepare [github.com/sqlrs/engine-local/internal/prepare.test]
+backend/local-engine-go/internal/prepare/fault_model_research_test.go:155:76: cannot use fs (variable of type *faultModelCopy) as *fakeStateFS value in struct literal
+FAIL	github.com/sqlrs/engine-local/internal/prepare [build failed]
+FAIL
+finished=2026-12-05T02:18:05.089339+07:00
+exit_code=1
+elapsed_s=5.018755

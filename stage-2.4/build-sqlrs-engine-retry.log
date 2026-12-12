@@ -1,0 +1,6 @@
+cwd=/historical/sqlrs-source
+command=go build -o /historical/stage-2.4/bin-retry/sqlrs-engine ./backend/local-engine-go/cmd/sqlrs-engine
+started=2026-12-05T01:48:42.909455+07:00
+finished=2026-12-05T01:48:46.869359+07:00
+exit_code=0
+elapsed_s=3.959844

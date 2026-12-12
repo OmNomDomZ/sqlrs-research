@@ -1,0 +1,14 @@
+Первый запуск: 2026-12-05T02:18:00.070414+07:00
+HEAD: 45e281ee987b5e591583b66cb64ec52b3d81dfc0
+ОС: macOS 15.7.9 (24G830); Darwin 24.6.0 arm64
+Go: go version go1.27.3 darwin/arm64
+Python: 3.13.7
+GOCACHE: /historical/home/Library/Caches/go-build
+GOMODCACHE: /historical/home/go/pkg/mod
+Go: GOFLAGS=-mod=readonly. SQLite: драйвер modernc.org/sqlite из go.mod исходной ревизии.
+Файловый backend copy используется там, где сценарий проверяет байты снимка и клона.
+Основной репозиторий: /historical/sqlrs-source
+Архивная копия: /historical/stage-2.4/fault-model-tests/source
+Временные fixtures: /historical/stage-2.4/fault-model-tests/fixtures
+Журналы: /historical/stage-2.4/fault-model-tests/logs
+Docker, PostgreSQL, отладчик и отдельный процесс engine в опытах не использовались.

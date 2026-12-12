@@ -1,0 +1,26 @@
+{
+  "health": {
+    "ok": true,
+    "version": "dev",
+    "instanceId": "8a8bb51ef33935b3684fda15b883f71e",
+    "pid": 73579
+  },
+  "engine_pid": 73579,
+  "endpoint": "http://127.0.0.1:56448",
+  "store": "/historical/stage-2.4/E1-isolation/retained-history/store",
+  "database_paths": [
+    "/historical/stage-2.4/E1-isolation/retained-history/store/state.db.engine-lock",
+    "/historical/stage-2.4/E1-isolation/retained-history/store/state.db"
+  ],
+  "config": {
+    "snapshot.backend": "copy",
+    "container.runtime": "docker",
+    "log.level": "debug",
+    "orchestrator.jobs.maxIdentical": 3
+  },
+  "db_before": {
+    "states": 0,
+    "instances": 0,
+    "jobs": 0
+  }
+}

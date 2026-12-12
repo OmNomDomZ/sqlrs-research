@@ -1,0 +1,9 @@
+command=/historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose run:psql --instance 6abc1181a3d4191c3ca67c9f99e84bf9 -- -X -At -v ON_ERROR_STOP=1 -c 'UPDATE probe SET v=43 WHERE id=1'
+{
+  "client_start": "2026-12-04T18:51:14.808413+00:00",
+  "client_end": "2026-12-04T18:51:14.925821+00:00",
+  "elapsed_s": 0.117397,
+  "exit_code": 0,
+  "stdout": "UPDATE 1\n",
+  "stderr": "using remote endpoint http://127.0.0.1:56038\n"
+}

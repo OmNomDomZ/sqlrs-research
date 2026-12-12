@@ -1,0 +1,10 @@
+cwd=/historical/sqlrs-source
+command=go test ./backend/local-engine-go/internal/snapshot -count=1 -v -run '^TestCopyManagerCloneSnapshotDestroy$'
+started=2026-12-05T01:46:30.496855+07:00
+=== RUN   TestCopyManagerCloneSnapshotDestroy
+--- PASS: TestCopyManagerCloneSnapshotDestroy (0.00s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/snapshot	1.142s
+finished=2026-12-05T01:46:35.925731+07:00
+exit_code=0
+elapsed_s=5.430104

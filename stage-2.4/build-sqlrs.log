@@ -1,0 +1,8 @@
+cwd=/historical/sqlrs-source
+command=go build -o /historical/stage-2.4/bin/sqlrs ./frontend/cli-go/cmd/sqlrs
+started=2026-12-05T01:50:15.132532+07:00
+go: downloading golang.org/x/term v0.20.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+finished=2026-12-05T01:50:19.706031+07:00
+exit_code=0
+elapsed_s=4.573446

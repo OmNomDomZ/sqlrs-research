@@ -1,0 +1,55 @@
+2026/12/04 18:51:43 sqlrs-engine version=dev build=rev=45e281ee987b5e591583b66cb64ec52b3d81dfc0 time=2026-11-14T10:40:22Z modified=false
+2026/12/04 18:51:43 sqlrs-engine listening on 127.0.0.1:56324
+2026/12/04 18:51:44 http request method=GET path=/v1/health status=200 bytes=88 dur=0s remote=127.0.0.1:56325
+2026/12/04 18:51:44 http request method=GET path=/v1/config?path=snapshot.backend&effective=true status=200 bytes=43 dur=0s remote=127.0.0.1:56326
+2026/12/04 18:51:44 http request method=GET path=/v1/config?path=container.runtime&effective=true status=200 bytes=46 dur=0s remote=127.0.0.1:56327
+2026/12/04 18:51:44 http request method=GET path=/v1/config?path=log.level&effective=true status=200 bytes=37 dur=0s remote=127.0.0.1:56328
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 created kind=psql image=postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 plan_only=false
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 created kind=psql image=postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 plan_only=false
+2026/12/04 18:51:44 http request method=POST path=/v1/prepare-jobs status=201 bytes=201 dur=2ms remote=127.0.0.1:56329
+2026/12/04 18:51:44 http request method=POST path=/v1/prepare-jobs status=201 bytes=201 dur=2ms remote=127.0.0.1:56330
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 running
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 running
+2026/12/04 18:51:44 http request method=GET path=/v1/prepare-jobs/a4e2ea9593616ce868247e3e2e4edfe3 status=200 bytes=418 dur=0s remote=127.0.0.1:56331
+2026/12/04 18:51:44 http request method=GET path=/v1/prepare-jobs/c78260d825466d6b6b6ec96ac6b18087 status=200 bytes=418 dur=0s remote=127.0.0.1:56332
+2026/12/04 18:51:44 http request method=GET path=/v1/prepare-jobs/a4e2ea9593616ce868247e3e2e4edfe3 status=200 bytes=418 dur=0s remote=127.0.0.1:56331
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 planned tasks count=3 state_id=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 planned tasks count=3 state_id=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 stored tasks count=3
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 task=plan status=running
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 stored tasks count=3
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 task=plan status=succeeded
+2026/12/04 18:51:44 http request method=GET path=/v1/prepare-jobs/c78260d825466d6b6b6ec96ac6b18087 status=200 bytes=988 dur=3ms remote=127.0.0.1:56332
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=plan status=running
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 task=execute-0 status=running
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=plan status=succeeded
+2026/12/04 18:51:44 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 state cache decision task=execute-0 input_kind=image input_id=f846dcaf5ab71b52a146a224a331ed98f76c59d33a4715735af408506ce420e7 task_hash=9b97d2ee5c01a2d275589b95a21229bc912cd6e189722227a2dddc07c588017c output_state=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262 cached=false
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=execute-0 status=running
+2026/12/04 18:51:44 prepare job=c78260d825466d6b6b6ec96ac6b18087 state cache decision task=execute-0 input_kind=image input_id=f846dcaf5ab71b52a146a224a331ed98f76c59d33a4715735af408506ce420e7 task_hash=9b97d2ee5c01a2d275589b95a21229bc912cd6e189722227a2dddc07c588017c output_state=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262 cached=false
+2026/12/04 18:51:44 http request method=GET path=/v1/prepare-jobs/a4e2ea9593616ce868247e3e2e4edfe3 status=200 bytes=988 dur=1ms remote=127.0.0.1:56331
+2026/12/04 18:51:44 http request method=GET path=/v1/prepare-jobs/c78260d825466d6b6b6ec96ac6b18087 status=200 bytes=988 dur=0s remote=127.0.0.1:56332
+2026/12/04 18:51:49 pg_ctl stop start instance=54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704
+2026/12/04 18:51:49 pg_ctl stop result instance=54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704 err=<nil> output="waiting for server to shut down.... done\nserver stopped"
+2026/12/04 18:51:49 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 snapshot start dir=/historical/stage-2.4/E2-concurrency/run-03/store/engines/postgres/sha256_97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9/states/a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:50 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 snapshot complete dir=/historical/stage-2.4/E2-concurrency/run-03/store/engines/postgres/sha256_97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9/states/a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:50 pg_ctl start start instance=54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704
+2026/12/04 18:51:52 pg_ctl start result instance=54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704 err=<nil> output="waiting for server to start....2026-12-04 18:51:50.360 UTC [91] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n2026-12-04 18:51:50.360 UTC [91] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-12-04 18:51:50.360 UTC [91] LOG:  listening on IPv6 address \"::\", port 5432\n2026-12-04 18:51:50.361 UTC [91] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\n2026-12-04 18:51:50.363 UTC [94] LOG:  database system was shut down at 2026-12-04 18:51:49 UTC\n2026-12-04 18:51:50.366 UTC [91] LOG:  database system is ready to accept connections\n done\nserver started"
+2026/12/04 18:51:52 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 task=execute-0 status=succeeded
+2026/12/04 18:51:52 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 task=prepare-instance status=running
+2026/12/04 18:51:52 http request method=GET path=/v1/prepare-jobs/a4e2ea9593616ce868247e3e2e4edfe3 status=200 bytes=988 dur=0s remote=127.0.0.1:56331
+2026/12/04 18:51:52 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=execute-0 cached output_state=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:52 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=execute-0 status=succeeded
+2026/12/04 18:51:52 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=prepare-instance status=running
+2026/12/04 18:51:52 http request method=GET path=/v1/prepare-jobs/c78260d825466d6b6b6ec96ac6b18087 status=200 bytes=988 dur=0s remote=127.0.0.1:56332
+2026/12/04 18:51:52 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 task=prepare-instance status=succeeded
+2026/12/04 18:51:52 prepare job=a4e2ea9593616ce868247e3e2e4edfe3 succeeded instance=907037a47b7d4ec16052022f536b4cd1 state=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:52 http request method=GET path=/v1/prepare-jobs/a4e2ea9593616ce868247e3e2e4edfe3/events status=200 bytes=3504 dur=8.536s remote=127.0.0.1:56330
+2026/12/04 18:51:52 http request method=GET path=/v1/prepare-jobs/a4e2ea9593616ce868247e3e2e4edfe3 status=200 bytes=1573 dur=37ms remote=127.0.0.1:56330
+2026/12/04 18:51:55 prepare job=c78260d825466d6b6b6ec96ac6b18087 task=prepare-instance status=succeeded
+2026/12/04 18:51:55 prepare job=c78260d825466d6b6b6ec96ac6b18087 succeeded instance=625e6ff4d7fb1655687a88e4d15946df state=a59e29a92d6f89658af946139a24a2aeb2b45a85c4e528d230b4abcff144b262
+2026/12/04 18:51:55 http request method=GET path=/v1/prepare-jobs/c78260d825466d6b6b6ec96ac6b18087/events status=200 bytes=2402 dur=11.705s remote=127.0.0.1:56329
+2026/12/04 18:51:55 http request method=GET path=/v1/prepare-jobs/c78260d825466d6b6b6ec96ac6b18087 status=200 bytes=1573 dur=33ms remote=127.0.0.1:56329
+2026/12/04 18:51:55 http request method=GET path=/v1/instances/907037a47b7d4ec16052022f536b4cd1 status=200 bytes=366 dur=0s remote=127.0.0.1:56384
+2026/12/04 18:51:55 http request method=POST path=/v1/runs status=200 bytes=232 dur=109ms remote=127.0.0.1:56384
+2026/12/04 18:51:55 http request method=GET path=/v1/instances/625e6ff4d7fb1655687a88e4d15946df status=200 bytes=366 dur=0s remote=127.0.0.1:56385
+2026/12/04 18:51:56 http request method=POST path=/v1/runs status=200 bytes=233 dur=100ms remote=127.0.0.1:56385

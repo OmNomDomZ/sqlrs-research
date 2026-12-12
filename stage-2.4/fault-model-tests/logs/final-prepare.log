@@ -1,0 +1,113 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^(TestExecuteStateTaskWaitsForStateBuild|TestExecuteStateTaskRebuildsWhenMarkerStale|TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit|TestExecuteStateTaskCreatesBuildMarker|TestRecoverQueuedJob|TestManagedActivationFailureDoesNotPublish)$'
+started=2026-12-05T02:19:14.204897+07:00
+=== RUN   TestExecuteStateTaskWaitsForStateBuild
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 runtime start input_kind=image input_id=image-1 image=image-1
+2026/12/05 02:19:14 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskWaitsForStateBuild2236167399/001/state-store
+2026/12/05 02:19:14 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskWaitsForStateBuild2236167399/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskWaitsForStateBuild2236167399/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:14 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskWaitsForStateBuild2236167399/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskWaitsForStateBuild2236167399/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+2026/12/05 02:19:14 prepare job=job-1 task=execute-0 cached output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+--- PASS: TestExecuteStateTaskWaitsForStateBuild (0.16s)
+=== RUN   TestExecuteStateTaskCreatesBuildMarker
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 runtime start input_kind=image input_id=image-1 image=image-1
+2026/12/05 02:19:14 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskCreatesBuildMarker1290718856/001/state-store
+2026/12/05 02:19:14 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskCreatesBuildMarker1290718856/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskCreatesBuildMarker1290718856/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:14 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskCreatesBuildMarker1290718856/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+2026/12/05 02:19:14 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskCreatesBuildMarker1290718856/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+--- PASS: TestExecuteStateTaskCreatesBuildMarker (0.00s)
+=== RUN   TestExecuteStateTaskRebuildsWhenMarkerStale
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 runtime start input_kind=image input_id=image-1 image=image-1
+2026/12/05 02:19:14 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskRebuildsWhenMarkerStale2951896772/001/state-store
+2026/12/05 02:19:14 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskRebuildsWhenMarkerStale2951896772/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskRebuildsWhenMarkerStale2951896772/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:14 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskRebuildsWhenMarkerStale2951896772/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+2026/12/05 02:19:14 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskRebuildsWhenMarkerStale2951896772/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+--- PASS: TestExecuteStateTaskRebuildsWhenMarkerStale (0.00s)
+=== RUN   TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit
+=== RUN   TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit/prepare_snapshot_no-space
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 runtime start input_kind=image input_id=image-1 image=image-1
+2026/12/05 02:19:14 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi3834194566/001/state-store
+2026/12/05 02:19:14 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi3834194566/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi3834194566/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+=== RUN   TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit/resume_snapshot_no-space
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 runtime start input_kind=image input_id=image-1 image=image-1
+2026/12/05 02:19:14 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi1366942156/001/state-store
+2026/12/05 02:19:14 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi1366942156/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi1366942156/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:14 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi1366942156/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+2026/12/05 02:19:14 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi1366942156/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+=== RUN   TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit/metadata_commit_no-space
+2026/12/05 02:19:14 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1 task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06 cached=false
+2026/12/05 02:19:14 prepare job=job-1 runtime start input_kind=image input_id=image-1 image=image-1
+2026/12/05 02:19:14 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi4125003598/001/state-store
+2026/12/05 02:19:14 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi4125003598/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi4125003598/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:14 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:14 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi4125003598/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+2026/12/05 02:19:14 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommi4125003598/001/state-store/engines/image-1/latest/states/c602b1d7d454a6adb60adf7c243ec9256f522c58b17cea565fef4fe2e7ea5f06
+--- PASS: TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit (0.01s)
+    --- PASS: TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit/prepare_snapshot_no-space (0.00s)
+    --- PASS: TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit/resume_snapshot_no-space (0.00s)
+    --- PASS: TestExecuteStateTaskMapsNoSpaceFromSnapshotHooksAndMetadataCommit/metadata_commit_no-space (0.00s)
+=== RUN   TestManagedActivationFailureDoesNotPublish
+=== RUN   TestManagedActivationFailureDoesNotPublish/missing-bootstrap
+=== RUN   TestManagedActivationFailureDoesNotPublish/native-proof
+=== RUN   TestManagedActivationFailureDoesNotPublish/cleanup-fence
+=== RUN   TestManagedActivationFailureDoesNotPublish/cleanup-files
+=== RUN   TestManagedActivationFailureDoesNotPublish/retired-intent
+=== RUN   TestManagedActivationFailureDoesNotPublish/foreign-target
+=== RUN   TestManagedActivationFailureDoesNotPublish/missing-inspector
+=== RUN   TestManagedActivationFailureDoesNotPublish/lost-runtime
+=== RUN   TestManagedActivationFailureDoesNotPublish/missing-final-state
+--- PASS: TestManagedActivationFailureDoesNotPublish (0.42s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/missing-bootstrap (0.04s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/native-proof (0.05s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/cleanup-fence (0.04s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/cleanup-files (0.04s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/retired-intent (0.05s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/foreign-target (0.05s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/missing-inspector (0.05s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/lost-runtime (0.05s)
+    --- PASS: TestManagedActivationFailureDoesNotPublish/missing-final-state (0.04s)
+=== RUN   TestRecoverQueuedJob
+2026/12/05 02:19:15 prepare job=job-1 recover status=queued
+2026/12/05 02:19:15 prepare job=job-1 running
+2026/12/05 02:19:15 prepare job=job-1 planned tasks count=4 state_id=6398b55f8133cc5c8a822b666799e06c5a6ef7ce6448bcc7d1e65a19c6eb0f68
+2026/12/05 02:19:15 prepare job=job-1 stored tasks count=4
+2026/12/05 02:19:15 prepare job=job-1 task=plan status=running
+2026/12/05 02:19:15 prepare job=job-1 task=plan status=succeeded
+2026/12/05 02:19:15 prepare job=job-1 task=resolve-image status=running
+2026/12/05 02:19:15 prepare job=job-1 task=resolve-image status=succeeded
+2026/12/05 02:19:15 prepare job=job-1 task=execute-0 status=running
+2026/12/05 02:19:15 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=image-1@sha256:resolved task_hash=61671d26addc25c39d04f178b555a7d2634d5a30b6a6f8d1172ea31faa9185f4 output_state=6398b55f8133cc5c8a822b666799e06c5a6ef7ce6448bcc7d1e65a19c6eb0f68 cached=false
+2026/12/05 02:19:15 prepare job=job-1 runtime start input_kind=image input_id=image-1@sha256:resolved image=image-1@sha256:resolved
+2026/12/05 02:19:15 prepare job=job-1 runtime start state_store_root=/historical/stage-2.4/fault-model-tests/fixtures/TestRecoverQueuedJob1919047576/001/state-store
+2026/12/05 02:19:15 prepare job=job-1 runtime start runtime_dir=/historical/stage-2.4/fault-model-tests/fixtures/TestRecoverQueuedJob1919047576/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:15 prepare job=job-1 postmaster.pid not found in runtime dir=/historical/stage-2.4/fault-model-tests/fixtures/TestRecoverQueuedJob1919047576/001/state-store/jobs/job-1/runtime
+2026/12/05 02:19:15 prepare job=job-1 runtime started container=container-1 host=127.0.0.1 port=5432 snapshot=fake
+2026/12/05 02:19:15 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestRecoverQueuedJob1919047576/001/state-store/engines/image-1/sha256_resolved/states/6398b55f8133cc5c8a822b666799e06c5a6ef7ce6448bcc7d1e65a19c6eb0f68
+2026/12/05 02:19:15 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestRecoverQueuedJob1919047576/001/state-store/engines/image-1/sha256_resolved/states/6398b55f8133cc5c8a822b666799e06c5a6ef7ce6448bcc7d1e65a19c6eb0f68
+2026/12/05 02:19:15 prepare job=job-1 task=execute-0 status=succeeded
+2026/12/05 02:19:15 prepare job=job-1 task=prepare-instance status=running
+2026/12/05 02:19:15 prepare job=job-1 task=prepare-instance status=succeeded
+2026/12/05 02:19:15 prepare job=job-1 succeeded instance=c6558901206c3cbd2047032c3a430e82 state=6398b55f8133cc5c8a822b666799e06c5a6ef7ce6448bcc7d1e65a19c6eb0f68
+--- PASS: TestRecoverQueuedJob (0.00s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	0.808s
+finished=2026-12-05T02:19:15.399438+07:00
+exit_code=0
+elapsed_s=1.194477

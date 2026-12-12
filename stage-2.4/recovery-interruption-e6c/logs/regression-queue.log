@@ -1,0 +1,52 @@
+started=2026-12-13T00:48:43+0700
+GOFLAGS=-mod=readonly GOPROXY=off go test ./backend/local-engine-go/internal/prepare/queue -count=1 -timeout=90s -v -run '^(TestFaultModelE5LiquibasePublicationRollback|TestPlanningDBHandoffPublishedHistory|TestMainPathCapturePruneRollback|TestWorkingInstanceHandoffOwnership|TestWorkingInstanceHandoffCommitReply|TestSQLiteStoreUpdateTaskInvalidID|TestUpdateTask(AllFields|RequiresIDs|NoFields))$'
+=== RUN   TestUpdateTaskAllFields
+--- PASS: TestUpdateTaskAllFields (0.01s)
+=== RUN   TestSQLiteStoreUpdateTaskInvalidID
+--- PASS: TestSQLiteStoreUpdateTaskInvalidID (0.00s)
+=== RUN   TestUpdateTaskRequiresIDs
+--- PASS: TestUpdateTaskRequiresIDs (0.00s)
+=== RUN   TestUpdateTaskNoFields
+--- PASS: TestUpdateTaskNoFields (0.00s)
+=== RUN   TestFaultModelE5LiquibasePublicationRollback
+    fault_model_research_test.go:94: before: {states:0 executionBindings:0 adapterBindings:0 evidence:0 decisions:0 links:0 instances:0 task:running phase:exec_completed resolution: cursorKind:image cursorID:sha256:1111111111111111111111111111111111111111111111111111111111111111 position:0}
+    fault_model_research_test.go:111: injected final UPDATE failed: invalid common transformation attempt transition
+    fault_model_research_test.go:118: rolled back: {states:0 executionBindings:0 adapterBindings:0 evidence:0 decisions:0 links:0 instances:0 task:running phase:exec_completed resolution: cursorKind:image cursorID:sha256:1111111111111111111111111111111111111111111111111111111111111111 position:0}; snapshot and marker unchanged
+    fault_model_research_test.go:135: retry and replay: {states:1 executionBindings:1 adapterBindings:1 evidence:1 decisions:1 links:3 instances:0 task:succeeded phase:closed resolution:published cursorKind:state cursorID:2222222222222222222222222222222222222222222222222222222222222222 position:1}; one cursor advance; original snapshot and marker retained
+--- PASS: TestFaultModelE5LiquibasePublicationRollback (0.11s)
+=== RUN   TestMainPathCapturePruneRollback
+=== RUN   TestMainPathCapturePruneRollback/second_write
+=== RUN   TestMainPathCapturePruneRollback/commit_busy
+--- PASS: TestMainPathCapturePruneRollback (0.18s)
+    --- PASS: TestMainPathCapturePruneRollback/second_write (0.11s)
+    --- PASS: TestMainPathCapturePruneRollback/commit_busy (0.08s)
+=== RUN   TestPlanningDBHandoffPublishedHistory
+--- PASS: TestPlanningDBHandoffPublishedHistory (0.15s)
+=== RUN   TestWorkingInstanceHandoffCommitReply
+=== RUN   TestWorkingInstanceHandoffCommitReply/known_commit
+=== RUN   TestWorkingInstanceHandoffCommitReply/unavailable
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_job_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_instance_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_state_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_operation_ref
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_runtime_dir
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_outcome_digest
+=== RUN   TestWorkingInstanceHandoffCommitReply/runner_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/db_runtime_id
+--- PASS: TestWorkingInstanceHandoffCommitReply (1.48s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/known_commit (0.15s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/unavailable (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_job_id (0.15s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_instance_id (0.18s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_state_id (0.17s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_operation_ref (0.15s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_runtime_dir (0.13s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_outcome_digest (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/runner_id (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/db_runtime_id (0.14s)
+=== RUN   TestWorkingInstanceHandoffOwnership
+--- PASS: TestWorkingInstanceHandoffOwnership (0.16s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare/queue	2.350s
+exit_code=0
+finished=2026-12-13T00:48:47+0700

@@ -1,0 +1,26 @@
+[
+  {
+    "test": "TestPlanningDBHandoffDocker",
+    "created": {
+      "liquibase/liquibase@sha256:88f155232187f5359129c1e106c42febc0e0d28728f540481da33b80f825057a": 6,
+      "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9": 8
+    },
+    "unmatched_created": []
+  },
+  {
+    "test": "TestMainPathLiquibasePrepareDocker",
+    "created": {
+      "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9": 8,
+      "liquibase/liquibase@sha256:88f155232187f5359129c1e106c42febc0e0d28728f540481da33b80f825057a": 5
+    },
+    "unmatched_created": []
+  },
+  {
+    "test": "TestWorkingInstanceHandoffDockerOwnership",
+    "created": {
+      "liquibase/liquibase@sha256:88f155232187f5359129c1e106c42febc0e0d28728f540481da33b80f825057a": 3,
+      "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9": 4
+    },
+    "unmatched_created": []
+  }
+]

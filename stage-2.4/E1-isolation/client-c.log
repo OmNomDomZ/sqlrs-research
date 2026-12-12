@@ -1,0 +1,9 @@
+command=/historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+{
+  "client_start": "2026-12-04T18:51:15.126990+00:00",
+  "client_end": "2026-12-04T18:51:18.427106+00:00",
+  "elapsed_s": 3.300105,
+  "exit_code": 0,
+  "stdout": "DSN=[DSN REDACTED]\n",
+  "stderr": "dbms.image=postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 (source: command line)\nusing remote endpoint http://127.0.0.1:56038\nsubmitting prepare job\nwaiting for prepare job 9031cf5c566c71682422659f968e8bfc\nprepare status: queued\nprepare status: running\nprepare task plan: running\nprepare task plan: succeeded\nprepare task execute-0: succeeded\nprepare task prepare-instance: running\nprepare task prepare-instance: running\nprepare task prepare-instance: running\nprepare task prepare-instance: running\nprepare task prepare-instance: succeeded\n"
+}

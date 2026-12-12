@@ -1,0 +1,9 @@
+command=/historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E2-concurrency/run-03/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56324 --timeout 4m --verbose run:psql --instance 625e6ff4d7fb1655687a88e4d15946df -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+{
+  "client_start": "2026-12-04T18:51:55.918012+00:00",
+  "client_end": "2026-12-04T18:51:56.027852+00:00",
+  "elapsed_s": 0.109829,
+  "exit_code": 0,
+  "stdout": "42\n",
+  "stderr": "using remote endpoint http://127.0.0.1:56324\n"
+}

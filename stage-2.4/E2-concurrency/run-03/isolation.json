@@ -1,0 +1,25 @@
+{
+  "health": {
+    "ok": true,
+    "version": "dev",
+    "instanceId": "70cdb9b046b222248e0aed3fb6cc3cf7",
+    "pid": 73412
+  },
+  "engine_pid": 73412,
+  "endpoint": "http://127.0.0.1:56324",
+  "store": "/historical/stage-2.4/E2-concurrency/run-03/store",
+  "database_paths": [
+    "/historical/stage-2.4/E2-concurrency/run-03/store/state.db.engine-lock",
+    "/historical/stage-2.4/E2-concurrency/run-03/store/state.db"
+  ],
+  "config": {
+    "snapshot.backend": "copy",
+    "container.runtime": "docker",
+    "log.level": "debug"
+  },
+  "db_before": {
+    "states": 0,
+    "instances": 0,
+    "jobs": 0
+  }
+}

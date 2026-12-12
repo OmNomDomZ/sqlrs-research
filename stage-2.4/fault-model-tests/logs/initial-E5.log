@@ -1,0 +1,12 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare/queue -count=1 -timeout=90s -v -run '^TestFaultModelE5LiquibasePublicationRollback$'
+started=2026-12-05T02:18:05.307549+07:00
+# github.com/sqlrs/engine-local/internal/prepare/queue_test [github.com/sqlrs/engine-local/internal/prepare/queue.test]
+backend/local-engine-go/internal/prepare/queue/fault_model_research_test.go:59:75: not enough arguments in call to q.CompleteLiquibaseSessionInvocation
+	have (context.Context, queue.LiquibaseSessionRecord, queue.LiquibaseInvocationRecord, queue.LiquibaseInvocationCompletion)
+	want (context.Context, queue.LiquibaseSessionRecord, queue.LiquibaseInvocationRecord, queue.LiquibaseInvocationCompletion, string)
+FAIL	github.com/sqlrs/engine-local/internal/prepare/queue [build failed]
+FAIL
+finished=2026-12-05T02:18:05.728342+07:00
+exit_code=1
+elapsed_s=0.420750

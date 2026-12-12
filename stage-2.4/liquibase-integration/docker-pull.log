@@ -1,0 +1,38 @@
+5.0.4: Pulling from liquibase/liquibase
+2b49afa7d598: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+965ea155c78e: Pulling fs layer
+cde858aa1bb0: Pulling fs layer
+6742740cd209: Pulling fs layer
+8b958694d3de: Pulling fs layer
+9b789d85bca0: Pulling fs layer
+cc16a2983e67: Pulling fs layer
+ff5c46b82ecb: Pulling fs layer
+a0aa6f6b979e: Pulling fs layer
+0b613318ea87: Pulling fs layer
+4f4fb700ef54: Already exists
+8b958694d3de: Download complete
+6742740cd209: Download complete
+2b49afa7d598: Download complete
+ff5c46b82ecb: Download complete
+9b789d85bca0: Download complete
+965ea155c78e: Download complete
+cde858aa1bb0: Download complete
+a0aa6f6b979e: Download complete
+0b613318ea87: Download complete
+0b613318ea87: Pull complete
+a0aa6f6b979e: Pull complete
+cc16a2983e67: Download complete
+cc16a2983e67: Pull complete
+4f4fb700ef54: Pull complete
+6742740cd209: Pull complete
+ff5c46b82ecb: Pull complete
+9b789d85bca0: Pull complete
+8b958694d3de: Pull complete
+2b49afa7d598: Pull complete
+965ea155c78e: Pull complete
+cde858aa1bb0: Pull complete
+Digest: sha256:060f96efff4811ccf03957ff3160f21ea04139b89940640f8ad54a065cdc6906
+Status: Downloaded newer image for liquibase/liquibase:5.0.4
+docker.io/liquibase/liquibase:5.0.4
+exit_code=0

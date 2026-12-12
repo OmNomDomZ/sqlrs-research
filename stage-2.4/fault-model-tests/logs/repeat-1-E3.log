@@ -1,0 +1,27 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^TestFaultModelE3StateRegistration$'
+started=2026-12-05T02:18:58.141106+07:00
+=== RUN   TestFaultModelE3StateRegistration
+=== RUN   TestFaultModelE3StateRegistration/registration_error
+2026/12/05 02:19:00 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=postgres:test task_hash=df66d25d85fdef6c51c719d79b9a16f0bcfdfad556c65ac587c0c8fdc8a4a7c8 output_state=684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb cached=false
+2026/12/05 02:19:00 prepare job=job-1 snapshot start dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE3StateRegistrationregistration_error1254157039/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+2026/12/05 02:19:00 prepare job=job-1 snapshot complete dir=/historical/stage-2.4/fault-model-tests/fixtures/TestFaultModelE3StateRegistrationregistration_error1254157039/001/engines/postgres/test/states/684b1ba2fd8f0e44914a97bb0f921ca1f82fe365d74395d517d7a017cdd77efb
+    fault_model_research_test.go:176: CreateState boundary: snapshot present, lock present, marker absent, snapshot calls=1
+    fault_model_research_test.go:177: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:193: returned code=internal_error message=cannot store state details=injected fixture failure
+    fault_model_research_test.go:206: snapshot path removed on ordinary error return
+    fault_model_research_test.go:212: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:215: cache hit=false Snapshot calls=1 CreateState calls=1 lock absent
+=== RUN   TestFaultModelE3StateRegistration/snapshot_seal_and_lock_without_state
+2026/12/05 02:19:00 prepare job=job-1 state cache decision task=execute-0 input_kind=image input_id=e4c92b21f9c118739362df2722756262fcfd53f6310891edb4aba80739bb5fba task_hash=34dd541967ce17e05a8e7c420e4a1688868838bf52e184df28babf1de7375ed4 output_state=d34706bf63001fe33c570097f5d065134893c21ec2347fe336734e08af920fae cached=false
+    fault_model_research_test.go:269: observation=204.456958ms context=context deadline exceeded result="" error=&{Code:cancelled Message:task cancelled Details:} Snapshot=0 CreateState=0
+    fault_model_research_test.go:275: SQLite states=0 instances=0 use_count=0
+    fault_model_research_test.go:280: cache miss; seal, snapshot and lock preserved; marker absent
+--- PASS: TestFaultModelE3StateRegistration (0.27s)
+    --- PASS: TestFaultModelE3StateRegistration/registration_error (0.02s)
+    --- PASS: TestFaultModelE3StateRegistration/snapshot_seal_and_lock_without_state (0.25s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	0.618s
+finished=2026-12-05T02:19:00.615200+07:00
+exit_code=0
+elapsed_s=2.474016

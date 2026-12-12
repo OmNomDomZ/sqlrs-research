@@ -1,0 +1,24 @@
+Историческая запись команд исходной серии. Пути /historical/… обозначают исходное окружение. Для нового запуска используйте REPRODUCIBILITY.md в корне комплекта.
+
+Ревизия 45e281ee987b5e591583b66cb64ec52b3d81dfc0, рабочий каталог /historical/sqlrs-source.
+golang: проверки git rev-parse HEAD; git status --porcelain=v1 -b --untracked-files=all; go version.
+Хост: sw_vers; uname -srm; df -h; sysctl hw.memsize; vm_stat; memory_pressure -Q.
+Docker: docker version; docker info; docker system df; docker stats --no-stream --format '{{.MemUsage}}'.
+Инвентаризация: docker ps -a --no-trunc, docker image ls --all --no-trunc, docker volume ls, docker network ls --no-trunc, только выбранные поля TSV.
+Проверка JAR: shasum -a 256 /historical/home/.m2/repository/org/postgresql/postgresql/42.7.13/postgresql-42.7.13.jar.
+Загрузка: docker pull --platform linux/arm64 liquibase/liquibase:5.0.4.
+Образ PostgreSQL локальный, тег и RepoDigest проверены docker image inspect. Тег Liquibase и Docker manifests вычисляются штатной реализацией тестируемого runtime.
+python3 /historical/stage-2.4/liquibase-integration/run-integration.py
+Далее фактические команды тестов и чтения Docker events.
+
+2026-12-05T02:31:58.675488+07:00 cwd=/historical/sqlrs-source
+SQLRS_LIQUIBASE_DOCKER_E2E=1 SQLRS_JDBC_JAR_PATH=/historical/home/.m2/repository/org/postgresql/postgresql/42.7.13/postgresql-42.7.13.jar SQLRS_PREPARE_COST=0 GOFLAGS=-mod=readonly TMPDIR=/historical/stage-2.4/liquibase-integration/fixtures go test ./backend/local-engine-go/internal/prepare -count=1 -v -timeout=20m -run '^TestPlanningDBHandoffDocker$'
+docker events --since 2026-12-05T02:31:58.675722+07:00 --until 2026-12-05T02:33:06.144313+07:00 --filter type=container --format '{{.TimeNano}}	{{.Action}}	{{.Actor.ID}}	{{index .Actor.Attributes "image"}}	{{index .Actor.Attributes "name"}}'
+
+2026-12-05T02:33:06.169296+07:00 cwd=/historical/sqlrs-source
+SQLRS_LIQUIBASE_DOCKER_E2E=1 SQLRS_JDBC_JAR_PATH=/historical/home/.m2/repository/org/postgresql/postgresql/42.7.13/postgresql-42.7.13.jar SQLRS_PREPARE_COST=0 GOFLAGS=-mod=readonly TMPDIR=/historical/stage-2.4/liquibase-integration/fixtures go test ./backend/local-engine-go/internal/prepare -count=1 -v -timeout=20m -run '^TestMainPathLiquibasePrepareDocker$'
+docker events --since 2026-12-05T02:33:06.169405+07:00 --until 2026-12-05T02:34:34.503796+07:00 --filter type=container --format '{{.TimeNano}}	{{.Action}}	{{.Actor.ID}}	{{index .Actor.Attributes "image"}}	{{index .Actor.Attributes "name"}}'
+
+2026-12-05T02:34:34.527801+07:00 cwd=/historical/sqlrs-source
+SQLRS_LIQUIBASE_DOCKER_E2E=1 SQLRS_JDBC_JAR_PATH=/historical/home/.m2/repository/org/postgresql/postgresql/42.7.13/postgresql-42.7.13.jar SQLRS_PREPARE_COST=0 GOFLAGS=-mod=readonly TMPDIR=/historical/stage-2.4/liquibase-integration/fixtures go test ./backend/local-engine-go/internal/prepare -count=1 -v -timeout=20m -run '^TestWorkingInstanceHandoffDockerOwnership$'
+docker events --since 2026-12-05T02:34:34.527918+07:00 --until 2026-12-05T02:35:06.984435+07:00 --filter type=container --format '{{.TimeNano}}	{{.Action}}	{{.Actor.ID}}	{{index .Actor.Attributes "image"}}	{{index .Actor.Attributes "name"}}'

@@ -1,0 +1,5 @@
+results.tsv: byte-for-byte identical
+trace-after_snapshot-global.json: byte-for-byte identical
+trace-after_snapshot-local.json: byte-for-byte identical
+trace-none-global.json: byte-for-byte identical
+trace-none-local.json: byte-for-byte identical

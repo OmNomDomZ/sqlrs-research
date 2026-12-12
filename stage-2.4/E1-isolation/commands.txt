@@ -1,0 +1,37 @@
+Историческая запись команд исходной серии. Пути /historical/… обозначают исходное окружение. Для нового запуска используйте REPRODUCIBILITY.md в корне комплекта.
+
+Экспериментальный процесс, использующий только перечисленные ниже пути.
+SQLRS_STATE_STORE=/historical/stage-2.4/E1-isolation/store
+SQLRS_STATE_DB=/historical/stage-2.4/E1-isolation/store/state.db
+TMPDIR=/historical/stage-2.4/tmp
+SQLite: Python sqlite3 URI mode=ro. SQL и результаты в sqlite-observations.txt.
+2026-12-04T18:50:23.684802+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+/historical/stage-2.4/bin-retry/sqlrs init local --workspace /historical/stage-2.4/E1-isolation/workspace --snapshot copy --store dir /historical/stage-2.4/E1-isolation/store --engine /historical/stage-2.4/bin-retry/sqlrs-engine
+Конфигурация engine /historical/stage-2.4/E1-isolation/store/config.json: {"snapshot": {"backend": "copy"}, "container": {"runtime": "docker"}, "log": {"level": "debug"}}
+Конфигурация CLI /historical/stage-2.4/E1-isolation/workspace/.sqlrs/config.yaml: профиль stage24, явный loopback, autostart=false, sourceSync=off.
+2026-12-04T18:50:24.009484+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+SQLRS_STATE_STORE=/historical/stage-2.4/E1-isolation/store SQLRS_STATE_DB=/historical/stage-2.4/E1-isolation/store/state.db /historical/stage-2.4/bin-retry/sqlrs-engine --listen 127.0.0.1:0 --run-dir /historical/stage-2.4/E1-isolation/engine/run --write-engine-json /historical/stage-2.4/E1-isolation/engine/engine.json --idle-timeout 20m
+2026-12-04T18:50:24.642865+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+/usr/sbin/lsof -a -p 73042 -Fn
+GET http://127.0.0.1:56038/v1/config?path=snapshot.backend&effective=true с токеном в памяти
+GET http://127.0.0.1:56038/v1/config?path=container.runtime&effective=true с токеном в памяти
+GET http://127.0.0.1:56038/v1/config?path=log.level&effective=true с токеном в памяти
+2026-12-04T18:50:24.681634+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+Продолжение того же опыта E1 с уже созданным A. CLI выводит DSN даже при --output json. ID читаются из результатных полей SQLite без DSN.
+2026-12-04T18:51:11.320775+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:51:14.808369+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose run:psql --instance 6abc1181a3d4191c3ca67c9f99e84bf9 -- -X -At -v ON_ERROR_STOP=1 -c 'UPDATE probe SET v=43 WHERE id=1'
+2026-12-04T18:51:14.926231+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose run:psql --instance 6abc1181a3d4191c3ca67c9f99e84bf9 -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:51:15.029898+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose run:psql --instance b495588639acb340fa95b1a58f744602 -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:51:15.126948+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:51:18.433422+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56038 --timeout 4m --verbose run:psql --instance 9dd41e6a29822301a965695b5ec0eb1c -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:51:18.552339+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+docker ps --all --no-trunc --format '{{.ID}}'
+2026-12-04T18:51:18.584092+00:00 cwd=/historical/stage-2.4/E1-isolation/workspace
+docker inspect --type container --format '{{.Id}}	{{.Image}}	{{.State.Status}}	{{json .Mounts}}' da0e9ee88ed2593fb1e726c7821d18d609369deaeda577fc45f3155ae1056e32 1d962e072fb983d7ae632c951b9ee1964cf5e6f668eb60bad1f80cae7e54c35c 1d1d981b872ab79e924ab46f98b6582452fb8848b5bff7bd2da49874a8605d0a HOST-CONTAINER-001 HOST-CONTAINER-002 HOST-CONTAINER-003 HOST-CONTAINER-004 HOST-CONTAINER-005 HOST-CONTAINER-006 HOST-CONTAINER-007 HOST-CONTAINER-008

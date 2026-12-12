@@ -1,0 +1,37 @@
+Историческая запись команд исходной серии. Пути /historical/… обозначают исходное окружение. Для нового запуска используйте REPRODUCIBILITY.md в корне комплекта.
+
+Экспериментальный процесс, использующий только перечисленные ниже пути.
+SQLRS_STATE_STORE=/historical/stage-2.4/E1-isolation/retained-history/store
+SQLRS_STATE_DB=/historical/stage-2.4/E1-isolation/retained-history/store/state.db
+TMPDIR=/historical/stage-2.4/tmp
+SQLite: Python sqlite3 URI mode=ro. SQL и результаты в sqlite-observations.txt.
+2026-12-04T18:52:55.018947+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+/historical/stage-2.4/bin-retry/sqlrs init local --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --snapshot copy --store dir /historical/stage-2.4/E1-isolation/retained-history/store --engine /historical/stage-2.4/bin-retry/sqlrs-engine
+Конфигурация engine /historical/stage-2.4/E1-isolation/retained-history/store/config.json: {"snapshot": {"backend": "copy"}, "container": {"runtime": "docker"}, "log": {"level": "debug"}, "orchestrator": {"jobs": {"maxIdentical": 3}}}
+Конфигурация CLI /historical/stage-2.4/E1-isolation/retained-history/workspace/.sqlrs/config.yaml: профиль stage24, явный loopback, autostart=false, sourceSync=off.
+2026-12-04T18:52:55.037275+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+SQLRS_STATE_STORE=/historical/stage-2.4/E1-isolation/retained-history/store SQLRS_STATE_DB=/historical/stage-2.4/E1-isolation/retained-history/store/state.db /historical/stage-2.4/bin-retry/sqlrs-engine --listen 127.0.0.1:0 --run-dir /historical/stage-2.4/E1-isolation/retained-history/engine/run --write-engine-json /historical/stage-2.4/E1-isolation/retained-history/engine/engine.json --idle-timeout 20m
+2026-12-04T18:52:55.450559+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+/usr/sbin/lsof -a -p 73579 -Fn
+GET http://127.0.0.1:56448/v1/config?path=snapshot.backend&effective=true с токеном в памяти
+GET http://127.0.0.1:56448/v1/config?path=container.runtime&effective=true с токеном в памяти
+GET http://127.0.0.1:56448/v1/config?path=log.level&effective=true с токеном в памяти
+GET http://127.0.0.1:56448/v1/config?path=orchestrator.jobs.maxIdentical&effective=true с токеном в памяти
+2026-12-04T18:52:55.479795+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:53:04.399910+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:53:07.672552+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose run:psql --instance ba717d1654bb095ad4e77704d786d76a -- -X -At -v ON_ERROR_STOP=1 -c 'UPDATE probe SET v=43 WHERE id=1'
+2026-12-04T18:53:07.778701+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose run:psql --instance ba717d1654bb095ad4e77704d786d76a -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:53:07.878449+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose run:psql --instance 45b14f32a92145f3b58976430644c42d -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:53:07.982316+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose --output json prepare:psql --image postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 -- -f ./init.sql
+2026-12-04T18:53:11.241958+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+STAGE24_ENGINE_BEARER=<из engine.json, только в памяти> /historical/stage-2.4/bin-retry/sqlrs --workspace /historical/stage-2.4/E1-isolation/retained-history/workspace --profile stage24 --mode remote --endpoint http://127.0.0.1:56448 --timeout 4m --verbose run:psql --instance 57bbe4991c9569185418dd9caac4e749 -- -X -At -v ON_ERROR_STOP=1 -c 'SELECT v FROM probe WHERE id=1'
+2026-12-04T18:53:11.374548+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+docker ps --all --no-trunc --format '{{.ID}}'
+2026-12-04T18:53:11.426756+00:00 cwd=/historical/stage-2.4/E1-isolation/retained-history/workspace
+docker inspect --type container --format '{{.Id}}	{{.Image}}	{{.State.Status}}	{{json .Mounts}}' fcc84b3c2dc40d933d32900b00e809c660130eb64be8ac55f5f3891f0406076a d9796c7280eb766df2aff7c5c84afb0db62ffa675f3408b0eebc5d0cbe231fc9 9ac9542a24f151467e739111c701a2b624b25fc584ac4f14035851d5b762d2bf 547784b2094bc895f5a258e60b21775bc06f5c939f2d04bfbc34b25e38b52c93 54c745b3bf0ccefcbd0ffdf3d7a6b4270ccfbed24a05cd27489bec20ad64c704 b454a38ea95eb28d952f8c2264778148010a96b8166cf7553536b0905dcf7f75 485fd4a888c4c48381e26d96a95996ad08dd24f7fbe9e6b1a7fd028671948bb9 fb0cbf888b386bbc0f73eb6a721ae4a9bf6a402d3487f4b830ca95521edc9c9b 52aecde7076cbf132bae12c14692d0badd4b3a6165ba6a97c5ff0e732e778dba da0e9ee88ed2593fb1e726c7821d18d609369deaeda577fc45f3155ae1056e32 1d962e072fb983d7ae632c951b9ee1964cf5e6f668eb60bad1f80cae7e54c35c 1d1d981b872ab79e924ab46f98b6582452fb8848b5bff7bd2da49874a8605d0a HOST-CONTAINER-001 HOST-CONTAINER-002 HOST-CONTAINER-003 HOST-CONTAINER-004 HOST-CONTAINER-005 HOST-CONTAINER-006 HOST-CONTAINER-007 HOST-CONTAINER-008

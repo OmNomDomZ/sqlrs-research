@@ -1,0 +1,16 @@
+{
+  "case": "E1",
+  "directory": "/historical/stage-2.4/E1-isolation",
+  "prepares": [],
+  "sql": [],
+  "image": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "engine_pid": 73042,
+  "endpoint": "http://127.0.0.1:56038",
+  "health": {
+    "ok": true,
+    "version": "dev",
+    "instanceId": "f19cb94f3a321af433c3af0ad541945a",
+    "pid": 73042
+  },
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+}

@@ -1,0 +1,15 @@
+cwd=/historical/stage-2.4/fault-model-tests/source
+command=go test ./backend/local-engine-go/internal/prepare -count=1 -timeout=90s -v -run '^TestFaultModelE8CleanupPreservesSnapshot$'
+started=2026-12-05T02:19:07.268860+07:00
+=== RUN   TestFaultModelE8CleanupPreservesSnapshot
+    fault_model_research_test.go:567: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:573: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:574: Stop failed: operation retired, clone retained, snapshot/marker/seal unchanged
+    fault_model_research_test.go:579: SQLite states=1 instances=0 use_count=0
+    fault_model_research_test.go:586: Stop succeeded: clone removed, snapshot/marker/seal unchanged, new clone contains 42
+--- PASS: TestFaultModelE8CleanupPreservesSnapshot (0.05s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare	0.264s
+finished=2026-12-05T02:19:07.911325+07:00
+exit_code=0
+elapsed_s=0.642426

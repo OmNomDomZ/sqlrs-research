@@ -1,0 +1,40 @@
+cwd=/historical/sqlrs-source
+command=go test ./backend/local-engine-go/internal/prepare/queue -count=1 -v -run '^(TestPlanningDBHandoffPublishedHistory|TestMainPathCapturePruneRollback|TestWorkingInstanceHandoffOwnership|TestWorkingInstanceHandoffCommitReply)$'
+started=2026-12-05T01:48:47.702527+07:00
+=== RUN   TestMainPathCapturePruneRollback
+=== RUN   TestMainPathCapturePruneRollback/second_write
+=== RUN   TestMainPathCapturePruneRollback/commit_busy
+--- PASS: TestMainPathCapturePruneRollback (0.14s)
+    --- PASS: TestMainPathCapturePruneRollback/second_write (0.07s)
+    --- PASS: TestMainPathCapturePruneRollback/commit_busy (0.07s)
+=== RUN   TestPlanningDBHandoffPublishedHistory
+--- PASS: TestPlanningDBHandoffPublishedHistory (0.17s)
+=== RUN   TestWorkingInstanceHandoffCommitReply
+=== RUN   TestWorkingInstanceHandoffCommitReply/known_commit
+=== RUN   TestWorkingInstanceHandoffCommitReply/unavailable
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_job_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_instance_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_state_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_operation_ref
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_runtime_dir
+=== RUN   TestWorkingInstanceHandoffCommitReply/handoff_outcome_digest
+=== RUN   TestWorkingInstanceHandoffCommitReply/runner_id
+=== RUN   TestWorkingInstanceHandoffCommitReply/db_runtime_id
+--- PASS: TestWorkingInstanceHandoffCommitReply (1.39s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/known_commit (0.16s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/unavailable (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_job_id (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_instance_id (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_state_id (0.14s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_operation_ref (0.13s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_runtime_dir (0.13s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/handoff_outcome_digest (0.13s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/runner_id (0.13s)
+    --- PASS: TestWorkingInstanceHandoffCommitReply/db_runtime_id (0.14s)
+=== RUN   TestWorkingInstanceHandoffOwnership
+--- PASS: TestWorkingInstanceHandoffOwnership (0.17s)
+PASS
+ok  	github.com/sqlrs/engine-local/internal/prepare/queue	2.153s
+finished=2026-12-05T01:48:50.633096+07:00
+exit_code=0
+elapsed_s=2.930532
