@@ -49,4 +49,4 @@ macOS 15.7.9 ARM64, Go 1.27.3, Docker Desktop 28.1.1 с Linux ARM64, файло�
 
 Фактические ссылки образов, зарегистрированные в Docker create: `liquibase/liquibase@sha256:88f155232187f5359129c1e106c42febc0e0d28728f540481da33b80f825057a`, `postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9`.
 
-[Сравнение инвентаризации](resource-diff.json) · [Сводка событий](native-events-summary.json) · [Git](git-final.txt)
+[Сравнение инвентаризации](resource-diff.json) · [Сводка событий](native-events-summary.json) · [Git](../git-final.txt)

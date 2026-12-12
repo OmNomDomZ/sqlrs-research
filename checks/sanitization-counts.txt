@@ -1,2 +1,0 @@
-{"historical_paths": 714, "docker_occurrences": 1114, "uri-credential": 0, "scram": 0, "files_changed": 162}
-{"HOST-CONTAINER": 8, "HOST-CONTAINER-NAME": 8, "HOST-IMAGE": 97, "HOST-NETWORK": 5, "HOST-NETWORK-NAME": 2, "HOST-VOLUME": 108, "HOST-IMAGE-REF": 96}
